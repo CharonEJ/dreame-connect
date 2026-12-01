@@ -60,8 +60,9 @@ Regel: ein Commit pro Schritt, erledigte Schritte hier abhaken.
   - `dreame/__init__.py` `VERSION = "v2.0.3"` bleibt (upstream-Semantik für die Options-Migration), nur `manifest.json` trägt `-ju.1`.
 
 ## Phase E – Sicherheits-Review
-- [ ] 15. SECURITY-REVIEW.md: Endpunkte, `requires_auth = False`, eval/exec/compile/importlib/marshal/pickle/Base64/zlib/subprocess/Downloads, MiniRacer (welches JS, Netz-/Dateizugriff), große Blobs in `dreame/resources.py` (bis 11 MB pro Zeile, vermutlich Icons/Kartengrafik), Umgang mit Zugangsdaten.
-- [ ] 16. Gefundene Credential-Leaks in Logs beheben (eigener Commit), Bewertung und Restrisiken ergänzen.
+- [x] 15. SECURITY-REVIEW.md: Endpunkte, `requires_auth = False`, eval/exec/compile/importlib/marshal/pickle/Base64/zlib/subprocess/Downloads, MiniRacer (welches JS, Netz-/Dateizugriff), große Blobs in `dreame/resources.py` (bis 11 MB pro Zeile, vermutlich Icons/Kartengrafik), Umgang mit Zugangsdaten.
+- [x] 16. Gefundene Credential-Leaks in Logs beheben (eigener Commit), Bewertung und Restrisiken ergänzen.
+  - Behoben: signierte Download-URLs mit Zugriffstoken in Logs (Commit „Logs: Zugriffstoken in signierten Cloud-URLs schwärzen“). Passwörter und Tokens selbst wurden nicht geloggt.
 
 ## Phase F – Qualitätssicherung
 - [ ] 17. `compileall`, ruff, Import-Test gegen ein installiertes `homeassistant`-Paket.
