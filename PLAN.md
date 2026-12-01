@@ -65,7 +65,10 @@ Regel: ein Commit pro Schritt, erledigte Schritte hier abhaken.
   - Behoben: signierte Download-URLs mit Zugriffstoken in Logs (Commit „Logs: Zugriffstoken in signierten Cloud-URLs schwärzen“). Passwörter und Tokens selbst wurden nicht geloggt.
 
 ## Phase F – Qualitätssicherung
-- [ ] 17. `compileall`, ruff, Import-Test gegen ein installiertes `homeassistant`-Paket.
+- [x] 17. `compileall`, ruff, Import-Test gegen ein installiertes `homeassistant`-Paket.
+  - `compileall`: ok unter Python 3.13 und 3.14.
+  - Import-Test: alle 23 Module importieren in einer venv mit `homeassistant==2026.11.3`, Python 3.14.6 und den gepinnten Requirements.
+  - ruff: im Repo nicht konfiguriert (upstream auch nicht). Mit den Standardregeln: Fork 1026 Befunde, upstream v2.0.3 1061, also keine neuen. Zwei Befunde sind schon upstream echte Bugs: `dreame/device.py:11132` (F507, %-Format mit 5 Platzhaltern und 4 Werten) und `dreame/map.py:9950` (F634, `if (…,)` immer wahr). Nicht angefasst.
 - [ ] 18. GitHub Actions: hassfest und HACS-Validierung (Upstream-Workflows anpassen, Issue-Templates zur Karte entfernen).
 - [ ] 19. Wenn möglich: HA im Docker-Container starten, prüfen, ob die Integration lädt und der Config-Flow erscheint. Sonst klar dokumentieren, dass das nicht ging.
 
