@@ -8,7 +8,10 @@ Regel: ein Commit pro Schritt, erledigte Schritte hier abhaken.
 
 ## Phase A – Basis
 - [x] 1. Branch auf `v2.0.3` setzen (volle Upstream-Historie, Remote `upstream`), PLAN.md und CLAUDE.md (Projektregeln) hinzufügen.
-- [ ] 2. Klären, ob HACS private Custom Repositories unterstützt; Ergebnis in PLAN.md festhalten.
+- [x] 2. Klären, ob HACS private Custom Repositories unterstützt; Ergebnis in PLAN.md festhalten.
+  - Ergebnis: **HACS unterstützt keine privaten Repos** („Private GitHub repositories can not be used with HACS at all.“, hacs/documentation `source/docs/faq/private_repositories.md`, Stand 17.10.2026).
+  - `CharonEJ/dreame-connect` ist derzeit **privat** und muss vor der HACS-Installation öffentlich werden (Teil von Schritt 22, 🛑).
+  - `zip_release` braucht ein hochgeladenes Zip-Asset pro Release. Ohne `zip_release` lädt HACS `custom_components/dreame_vacuum` direkt aus dem Release-Tag. Entscheidung in Schritt 14.
 
 ## Phase B – Lizenzmodul und Karte entfernen
 - [ ] 3. `frontend.py` löschen, `import_module`-Lader und `setup`/`remove`-Aufrufe in `__init__.py` entfernen.
