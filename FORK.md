@@ -40,7 +40,7 @@ bleibt wie upstream.
 ### Live-Kamera-Streaming
 In v2.0.3 enthält der Python-Teil keinen echten Stream-Start und kein Relay (laut Upstream-Issue #1933 ist das erst
 geplant). Auf Wunsch wurde trotzdem alles Stream-Bezogene entfernt:
-- Entities: Sensor `stream_status`, Schalter `streaming_voice_prompt` und `camera_light_brightness_auto`, Zahl `camera_light_brightness`.
+- Entities: Sensor `stream_status`, Schalter `streaming_voice_prompt` und `camera_light_brightness_auto`, Zahl `camera_light_brightness`. Ihre Texte in `strings.json` und den Übersetzungen sind ebenfalls entfernt.
 - `dreame/device.py`: `call_stream_video_action`, `call_stream_audio_action`, `call_stream_property_action`, `call_stream_action`, `set_camera_light_brightness`, Auswertung des Stream-Status, Stream-Prüfung in `follow_path`.
 - `dreame/types.py`: Stream-Aktionen (siid 10001, aiid 1–4), Stream-Properties (`STREAM_*`, `CAMERA_LIGHT_BRIGHTNESS`), Fähigkeits-Flags `STREAM_AGORA/TX/ALI`, `VIDEO_DYNAMIC_VENDOR`, `VIDEO_DURING_CLEANING`, Enum `DreameVacuumStreamStatus`.
 - `dreame/protocol.py`: ungenutztes `_stream_key`.
@@ -51,11 +51,14 @@ geplant). Auf Wunsch wurde trotzdem alles Stream-Bezogene entfernt:
 - `camera.py`: `CameraObstacleView`, `CameraObstacleHistoryView`, `obstacle_image`, `obstacle_history_image`, `_get_proxy_obstacle_image`, Attribut `obstacle_picture`.
 - `dreame/device.py`: `obstacle_image`, `obstacle_history_image`.
 - `dreame/map.py`: `get_obstacle_image`, `get_aes_key` (RSA-Schlüsselaustausch mit dem Gerät, nur dafür genutzt), `render_obstacle_image`.
+- `dreame/resources.py`: die nur dafür genutzten Rahmenbilder `MAP_ROBOT_OBSTACLE_*`.
 - Die Hindernis-Icons auf der Karte und die AI-Schalter am Gerät (Foto-Upload abschaltbar) bleiben.
 
 ### Sicherheit
 - `CameraResourcesView` (`/api/camera_resources_proxy/{entity_id}`, `requires_auth = False`) entfernt.
 - Signierte Cloud-Download-URLs werden vor dem Loggen um ihren Query-String (Zugriffstoken) gekürzt (`redact_url`/`redact_urls` in `dreame/protocol.py`).
+- Der Debug-Log beim OTC-Fallback (`dreame/protocol.py`) gibt nur noch die Schlüssel der Antwort aus.
+- `dreame/map.py`: Upstream-Issue-Link (mit Zuweisung an den Upstream-Autor) aus einer Fehlermeldung entfernt.
 - Details: [SECURITY-REVIEW.md](SECURITY-REVIEW.md).
 
 ### Abhängigkeiten, Manifest, HACS
@@ -63,6 +66,9 @@ geplant). Auf Wunsch wurde trotzdem alles Stream-Bezogene entfernt:
 - Requirements: `pycryptodome==4.7.0`, `mini-racer==0.14.1` gepinnt. `python-miio>=0.5.12` als Mindestversion, weil HA es selbst festlegt. `numpy` und `paho-mqtt` ungepinnt, weil HA sie festlegt. Entfernt werden konnte keine Abhängigkeit.
 - `hacs.json`: ohne `zip_release`. HACS installiert direkt aus dem Release-Tag.
 - Domain unverändert `dreame_vacuum`, damit die Entities kompatibel bleiben.
+
+### Behobene Upstream-Fehler
+- `DreameVacuumDeviceInfo.__repr__` (`dreame/device.py`): fünf Platzhalter für vier Werte (TypeError) und ein Zugriff auf das nicht vorhandene `mac`. Jetzt `mac_address`, ohne `token:`-Feld.
 
 ### Repo
 - `.github/workflows`: hassfest, HACS-Validierung und ein Job `fork-guard`, der verhindert, dass entfernte Teile zurückkommen.

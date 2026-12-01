@@ -85,6 +85,16 @@ Regel: ein Commit pro Schritt, erledigte Schritte hier abhaken.
 - [x] 21. `scripts/upstream-review.sh <tag>` mit Warnungen (frontend.py, neue Hosts/URLs, `requires_auth = False`, neue Requirements, Base64-Blobs, Obfuskation); Regeln in CLAUDE.md vervollständigen.
   - Getestet: `--base v2.0.2 v2.0.3` (warnt bei frontend.py, 240-KB-Karten-JS-Blob, Kurzalias-Import) und `--base v1.0.11 v2.0.0` (964 Warnungen, u. a. api.tasshack.com, DVC-Links, neue Views, lovelace; Exit-Code 2).
 
+## Phase G2 – Persönliche Angaben und zweite Durchsicht
+- [x] 21a. Persönliche Angaben entfernt: Suffix `-fork.N`, `codeowners` leer, Kontoname nur noch in Repo-URLs (manifest, Installationsanleitung); Session-Links aus der Commit-Historie entfernt.
+- [x] 21b. Tote Übersetzungen der entfernten Stream-Entities entfernt.
+- [x] 21c. Ungenutzte Hindernisfoto-Rahmenbilder (`MAP_ROBOT_OBSTACLE_*`) entfernt.
+- [x] 21d. Upstream-Issue-Link aus Fehlermeldung in `map.py` entfernt.
+- [x] 21e. Upstream-Fehler in `DreameVacuumDeviceInfo.__repr__` behoben (TypeError, `token:`-Feld).
+- [x] 21f. OTC-Fallback-Log auf Antwort-Schlüssel beschränkt; SECURITY-REVIEW ergänzt.
+- [x] 21g. fork-guard prüft zusätzlich Ressourcen-View und Upstream-Issue-Links.
+  - Bewusst **nicht** geändert: `map.py:9950` (F634, Tupel im `if` → Raum-Layer werden immer neu gerendert). Ohne das Komma würden Änderungen an `scale`, `dimensions` und `cleaning_sequence` nicht erkannt; reine Performance-Frage, Verhalten bleibt wie upstream.
+
 ## Phase H – Veröffentlichung
 - [ ] 22. 🛑 Repo anlegen bzw. pushen (nach deinem OK).
 - [ ] 23. 🛑 Tag `v2.0.3-fork.1` und GitHub-Release mit Changelog (nach deinem OK).
