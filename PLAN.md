@@ -45,7 +45,8 @@ Regel: ein Commit pro Schritt, erledigte Schritte hier abhaken.
   - Anzeige: `camera.py:176` `CameraObstacleView` (`/api/camera_map_obstacle_proxy/...`) und `camera.py:210` `CameraObstacleHistoryView`, beide mit HA-Authentifizierung über Kamera-Token. `camera.py:858/875/1074` rendern das Foto (Rahmen/Zuschnitt, `dreame/map.py:8909`). `camera.py:1320-1339` schreibt die Foto-URLs ins Attribut `obstacle_picture`.
   - Geräte-Schalter: `switch.py:263` (`AI_OBSTACLE_IMAGE_UPLOAD`, Upload der Fotos in die App/Cloud) und `switch.py:268` (`AI_OBSTACLE_PICTURE`). Damit lässt sich das Fotografieren am Gerät abschalten.
 - [x] 12a. Entscheidung: `CameraResourcesView` (`/api/camera_resources_proxy/{entity_id}`, `requires_auth = False`, lieferte das Icon- und Ressourcen-Set der Karte ohne Anmeldung) samt `camera.resources()` entfernt. Nur die Karte hat ihn genutzt.
-- [ ] 12b. Entscheidung: Kartentexte `entity_component.frontend_action/config/message` entfernen, `frontend_title` behalten (wird von Python genutzt).
+- [x] 12b. Entscheidung: Kartentexte `entity_component.frontend_action/config/message` entfernen, `frontend_title` behalten (wird von Python genutzt).
+  - 11 Begriffe, die `coordinator.raise_error` nur über diese Abschnitte übersetzen konnte (`backup_map`, `carpet`, `charge`, `ignore_obstacle`, `map_backup`, `map_recovery`, `pause`, `shortcuts`, `start`, `start_washing`, `stop`), wurden je Sprache nach `frontend_title` verschoben.
 
 ## Phase D – Abhängigkeiten und Manifest
 - [ ] 13. Prüfen, welche Requirements noch gebraucht werden (numpy, pycryptodome, python-miio, mini-racer, paho-mqtt), gegen `package_constraints.txt` der aktuellen HA-Version abgleichen, exakt pinnen, wo zulässig, Unnötiges entfernen.
