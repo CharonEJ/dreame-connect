@@ -23,11 +23,22 @@ Die festgelegte Upstream-Basis steht in `FORK.md` (Tag und Commit-Hash).
 7. Nichts in einer laufenden Home-Assistant-Instanz des Nutzers anfassen. Hier wird nur am Repo gearbeitet.
 
 ## Upstream-Updates
-- **Nur** über `scripts/upstream-review.sh <neuer-tag>`.
-- Den Diff und alle Warnungen des Skripts dem Nutzer zeigen. **Erst nach seinem ausdrücklichen OK mergen.**
-- Nach dem Merge: alle entfernten Teile erneut prüfen (frontend.py, DVC, Streaming), `SECURITY-REVIEW.md`
-  aktualisieren, `FORK.md` (Basis-Tag und Hash) aktualisieren, `manifest.json`-Version setzen, und ein neues Release
-  `v<upstream-version>-ju.N` erstellen. Push und Release nur nach dem OK des Nutzers.
+- **Nur** über `scripts/upstream-review.sh <neuer-tag>`. Das Skript liest die Basis aus `FORK.md`, schreibt den
+  vollständigen Diff nach `upstream-review/` (nicht eingecheckt) und endet mit Exit-Code 2, wenn es Warnungen gibt.
+- Nur stabile Releases übernehmen (keine `b`/`beta`/`rc`-Tags), außer der Nutzer will es ausdrücklich.
+- Dem Nutzer den Diff (Zusammenfassung und relevante Hunks) und **alle** Warnungen zeigen und bewerten.
+  **Erst nach seinem ausdrücklichen OK mergen** (`git merge <neuer-tag>` auf einem Arbeits-Branch). Bei Konflikten
+  bleiben die Entfernungen dieses Forks erhalten: `frontend.py`, DVC, Karten-Texte, Streaming, Hindernisfotos,
+  `CameraResourcesView`, die Log-Schwärzung.
+- Nach dem Merge:
+  1. Entfernte Teile erneut prüfen (der CI-Job `fork-guard` und die Liste in `FORK.md` helfen dabei). Neue Teile mit
+     derselben Funktion (Lizenz, Karte, Stream, Hindernisfotos) ebenfalls entfernen. Im Zweifel fragen.
+  2. `python -m compileall -q custom_components`, Import-Test gegen die aktuelle HA-Version, hassfest grün.
+  3. `SECURITY-REVIEW.md` vollständig aktualisieren (Endpunkte, Views, Blobs inkl. `DREAME_STRINGS`, MiniRacer-JS,
+     Zugangsdaten und Logs, Restrisiken).
+  4. `FORK.md` (Basis-Tag, Commit-Hash, Datum, Änderungsliste) und `manifest.json`-Version
+     (`v<upstream-version>-ju.1`; bei Fork-eigenen Folge-Releases auf derselben Basis `-ju.2`, `-ju.3` …) setzen.
+  5. Push, Tag und GitHub-Release mit Changelog **nur nach OK des Nutzers**.
 
 ## Arbeitsweise
 - Größere Aufgaben in `PLAN.md` als nummerierte Schritte planen. Ein Commit pro Schritt, erledigte Schritte abhaken.

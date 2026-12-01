@@ -82,7 +82,8 @@ Regel: ein Commit pro Schritt, erledigte Schritte hier abhaken.
 ## Phase G – Doku und Update-Prozess
 - [x] 20. FORK.md (Basis, vollständige Änderungsliste, Begründung), README (kurz, HACS, „nicht parallel zum Original“, Streaming-Hinweis), MIGRATION.md, LICENSE (MIT, Tasshack als Urheber).
   - LICENSE unverändert (MIT, „Copyright (c) 2022 Tasshack“). Tasshack wird in README und FORK.md als Urheber genannt.
-- [ ] 21. `scripts/upstream-review.sh <tag>` mit Warnungen (frontend.py, neue Hosts/URLs, `requires_auth = False`, neue Requirements, Base64-Blobs, Obfuskation); Regeln in CLAUDE.md vervollständigen.
+- [x] 21. `scripts/upstream-review.sh <tag>` mit Warnungen (frontend.py, neue Hosts/URLs, `requires_auth = False`, neue Requirements, Base64-Blobs, Obfuskation); Regeln in CLAUDE.md vervollständigen.
+  - Getestet: `--base v2.0.2 v2.0.3` (warnt bei frontend.py, 240-KB-Karten-JS-Blob, Kurzalias-Import) und `--base v1.0.11 v2.0.0` (964 Warnungen, u. a. api.tasshack.com, DVC-Links, neue Views, lovelace; Exit-Code 2).
 
 ## Phase H – Veröffentlichung
 - [ ] 22. 🛑 Repo anlegen bzw. pushen (nach deinem OK).
