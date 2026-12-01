@@ -1,57 +1,36 @@
-<center>
-<div align="center">
+# Dreame Vacuum (bereinigter Fork)
 
-<hr>
-<a href="https://dreame-vacuum.tasshack.com/"><img alt="Dreame Vacuum" src="https://dreame-vacuum.tasshack.com/logo.svg" width=400></a>
-<hr>
+Home-Assistant-Integration für Dreame-, Mova-, Trouver- und Mijia-Saugroboter: Steuerung, Räume, Karte als
+camera-Entity, Sensoren, Verbrauchsmaterial. Konfiguration über ein Dreamehome-, MovaHome- oder Xiaomi-Konto oder
+lokal.
 
-<a href="https://dreame-vacuum.tasshack.com/"><img alt="Dreame Vacuum" src="https://dreame-vacuum.tasshack.com/dvc.png" width=480 /></a>
+Das ist ein Fork von [Tasshack/dreame-vacuum](https://github.com/Tasshack/dreame-vacuum) `v2.0.3` (MIT, © Tasshack).
+Entfernt wurden die proprietäre Dreame Vacuum Card samt Lizenz-Client, das Live-Kamera-Streaming, die
+KI-Hindernisfotos und ein ungeschützter HTTP-Endpunkt. Alle Änderungen und Gründe stehen in [FORK.md](FORK.md), die
+Prüfung in [SECURITY-REVIEW.md](SECURITY-REVIEW.md).
 
-Complete app replacement with **Home Assistant** for **Dreame** robot vacuums.
+> [!WARNING]
+> **Nicht parallel zur Original-Integration installieren.** Beide nutzen die Domain `dreame_vacuum`.
+> Umstieg: siehe [MIGRATION.md](MIGRATION.md).
 
-[![Version](https://img.shields.io/github/manifest-json/v/Tasshack/dreame-vacuum?filename=custom_components%2Fdreame_vacuum%2Fmanifest.json&color=18bcf2&label=Version&style=for-the-badge)](https://github.com/Tasshack/dreame-vacuum/releases)
-![Downloads](https://img.shields.io/github/downloads/Tasshack/dreame-vacuum/total?label=Downloads&style=for-the-badge&color=18bcf2)
-[![HACS](https://img.shields.io/badge/HACS-Default-orange.svg?logo=HomeAssistantCommunityStore&color=18bcf2&logoColor=white&style=for-the-badge)](https://github.com/hacs/integration)
-[![Community Forum](https://img.shields.io/static/v1.svg?label=Community&message=Forum&color=18bcf2&logo=HomeAssistant&logoColor=white&style=for-the-badge)](https://community.home-assistant.io/t/custom-component-dreame-vacuum/473026)
+## Installation über HACS
 
-</div>
-</center>
+1. HACS → oben rechts **⋮** → **Benutzerdefinierte Repositories**
+2. Repository: `https://github.com/CharonEJ/dreame-connect`, Typ: **Integration** → **Hinzufügen**
+3. „Dreame Vacuum (bereinigter Fork)“ öffnen → **Herunterladen** → Version `v2.0.3-ju.1` wählen
+4. Home Assistant neu starten
+5. **Einstellungen → Geräte & Dienste → Integration hinzufügen → Dreame Vacuum**
 
-<hr>
+## Hinweise
 
-## Features
+- **Kamera:** Dieser Fork verhindert nur, dass Home Assistant einen Kamera-Stream startet. Die Dreame-/Mova-App und die
+  Cloud können die Kamera weiterhin nutzen. Abschalten lässt sich das nur am Gerät bzw. in der App.
+- **Karte im Dashboard:** Die camera-Entity liefert die gerenderte Karte als Bild, z. B. für eine Picture-Entity-Card.
+  Einen interaktiven Karteneditor gibt es ohne die proprietäre Karte nicht.
+- **Dokumentation** zu Konfiguration, Entities und Services: [Upstream-Doku](https://dreame-vacuum.tasshack.com/).
+  Kapitel zur Dreame Vacuum Card, zu Live-Video und zu Hindernisfotos gelten hier nicht.
+- **Neue Gerätemodelle** kommen über Upstream-Updates. Die werden geprüft übernommen (siehe `CLAUDE.md`).
 
-- Wide range of Dreame, MOVA, Mijia and Trouver robot vacuums and mops, configurable with a DreameHome, MovaHome, Xiaomi Home account or fully locally without the cloud
-- Almost every setting and state exposed dynamically as auto generated entities
-- Live and multi-floor map support with zone, spot and room cleaning
-- Per-room suction, water volume and cleaning order for customized cleaning
-- Persistent notifications and events for automations
-- Cleaning/cruising history, obstacle photos, map backup & recovery and saved WiFi maps
-- Backend translations for 40 languages
-- Complete interactive map editor via embedded [Dreame Vacuum Card](https://dreame-vacuum-card.tasshack.com/)
-<hr>
+## Lizenz
 
-## [Documentation](https://dreame-vacuum.tasshack.com/)
-
-- [Installation](https://dreame-vacuum.tasshack.com/installation) - Minimum Home Assistant version and hardware requirements, with [HACS](https://dreame-vacuum.tasshack.com/installation/hacs) and [manual](https://dreame-vacuum.tasshack.com/installation/manually) setup steps
-- [Configuration](https://dreame-vacuum.tasshack.com/configuration) - Adding the device with a [Dreamehome](https://dreame-vacuum.tasshack.com/configuration/dreamehome), [Xiaomi Home](https://dreame-vacuum.tasshack.com/configuration/xiaomihome), [MOVAhome](https://dreame-vacuum.tasshack.com/configuration/movahome) or [TROUVER](https://dreame-vacuum.tasshack.com/configuration/trouver) account, or [locally](https://dreame-vacuum.tasshack.com/configuration/local) over the LAN
-- [Configuration Options](https://dreame-vacuum.tasshack.com/configuration-options) - Per device settings offered during setup and from the Configure button
-- [Supported Devices](https://dreame-vacuum.tasshack.com/guide/more/supported-devices) - Model codes of every tested [Dreame](https://dreame-vacuum.tasshack.com/guide/more/supported-devices#dreame), [MOVA](https://dreame-vacuum.tasshack.com/guide/more/supported-devices#mova), [Mijia](https://dreame-vacuum.tasshack.com/guide/more/supported-devices#mijia) and [TROUVER](https://dreame-vacuum.tasshack.com/guide/more/supported-devices#trouver) robot with the features it exposes
-- [How to Use](https://dreame-vacuum.tasshack.com/guide) - How entities, services and events come together on a dashboard
-- [Dashboard](https://dreame-vacuum.tasshack.com/guide/dashboard) - Setup examples and YAML templates for every supported Lovelace card, including the built-in **[Dreame Vacuum Card](https://dvc.tasshack.com/)**
-- [Entities](https://dreame-vacuum.tasshack.com/guide/entities) - What gets generated for a device, with [map](https://dreame-vacuum.tasshack.com/guide/entities/map-entities), [room](https://dreame-vacuum.tasshack.com/guide/entities/room-entities) and [consumable](https://dreame-vacuum.tasshack.com/guide/entities/consumable-entities) entities covered separately
-- [Map Support](https://dreame-vacuum.tasshack.com/guide/map-support) - How map data is decoded and rendered, with [history](https://dreame-vacuum.tasshack.com/guide/map-support/history), [recovery](https://dreame-vacuum.tasshack.com/guide/map-support/recovery), [obstacle photos](https://dreame-vacuum.tasshack.com/guide/map-support/obstacles) and [WiFi maps](https://dreame-vacuum.tasshack.com/guide/map-support/wifi-map)
-- [Services](https://dreame-vacuum.tasshack.com/guide/services) - Parameters and automation examples for [device](https://dreame-vacuum.tasshack.com/guide/services/vacuum-services) and [map](https://dreame-vacuum.tasshack.com/guide/services/map-services) control
-- [Notifications](https://dreame-vacuum.tasshack.com/guide/notifications) - Which device events raise a persistent notification and how to turn them off
-- [Events](https://dreame-vacuum.tasshack.com/guide/events) - Event types fired on the bus and the payloads they carry
-- [FAQ](https://dreame-vacuum.tasshack.com/guide/more/faq) - Recurring questions from the issue tracker and their actual causes
-
-<hr>
-
-## Thanks To
-
- - [xiaomi_vacuum](https://github.com/pooyashahidi/xiaomi_vacuum) by [@pooyashahidi](https://github.com/pooyashahidi)
- - [Xiaomi MIoT for Home Assistant](https://github.com/ha0y/xiaomi_miot_raw) by [@ha0y](https://github.com/ha0y)
- - [Xiaomi Cloud Map Extractor](https://github.com/PiotrMachowski/Home-Assistant-custom-components-Xiaomi-Cloud-Map-Extractor) by [@PiotrMachowski](https://github.com/PiotrMachowski)
- - Dreame cloud authentication by [@kuudori](https://github.com/kuudori)
- - Mova cloud support by [@r1si](https://github.com/r1si)
+MIT, siehe [LICENSE](LICENSE). Copyright © 2022 Tasshack.

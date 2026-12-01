@@ -80,7 +80,8 @@ Regel: ein Commit pro Schritt, erledigte Schritte hier abhaken.
   - Nicht getestet (kein Gerät, keine Zugangsdaten): Cloud-Login, Gerätesteuerung, Karten-Rendering mit echten Daten.
 
 ## Phase G – Doku und Update-Prozess
-- [ ] 20. FORK.md (Basis, vollständige Änderungsliste, Begründung), README (kurz, HACS, „nicht parallel zum Original“, Streaming-Hinweis), MIGRATION.md, LICENSE (MIT, Tasshack als Urheber).
+- [x] 20. FORK.md (Basis, vollständige Änderungsliste, Begründung), README (kurz, HACS, „nicht parallel zum Original“, Streaming-Hinweis), MIGRATION.md, LICENSE (MIT, Tasshack als Urheber).
+  - LICENSE unverändert (MIT, „Copyright (c) 2022 Tasshack“). Tasshack wird in README und FORK.md als Urheber genannt.
 - [ ] 21. `scripts/upstream-review.sh <tag>` mit Warnungen (frontend.py, neue Hosts/URLs, `requires_auth = False`, neue Requirements, Base64-Blobs, Obfuskation); Regeln in CLAUDE.md vervollständigen.
 
 ## Phase H – Veröffentlichung
