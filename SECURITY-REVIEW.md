@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Stand des Codes | Upstream `v2.0.3` (`fec086caf064f2681e8bcc7be20a0d0ef54f444d`) plus die Änderungen dieses Forks bis `v2.0.3-ju.1` |
+| Stand des Codes | Upstream `v2.0.3` (`fec086caf064f2681e8bcc7be20a0d0ef54f444d`) plus die Änderungen dieses Forks bis `v2.0.3-fork.1` |
 | Geprüft | 01.12.2026 |
 | Umfang | alles unter `custom_components/dreame_vacuum/` (Python, eingebettete Blobs, Manifest) |
 | Methode | Volltextsuche, Lesen der relevanten Stellen, Dekodieren **aller** eingebetteten Base64/zlib-Blobs per AST, ohne Code auszuführen |

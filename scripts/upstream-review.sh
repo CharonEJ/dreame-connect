@@ -249,5 +249,5 @@ rc=$?
 set -e
 echo
 echo "Nächste Schritte (CLAUDE.md): Diff und Warnungen dem Nutzer zeigen, erst nach OK mergen,"
-echo "danach entfernte Teile erneut prüfen, SECURITY-REVIEW.md und FORK.md aktualisieren, Release -ju.N."
+echo "danach entfernte Teile erneut prüfen, SECURITY-REVIEW.md und FORK.md aktualisieren, Release -fork.N."
 exit $rc

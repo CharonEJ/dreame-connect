@@ -40,7 +40,7 @@ löschen, HA starten. Lässt du sie liegen, schadet das nicht. Sie wird nur nich
 
 ## 7. Fork installieren
 Siehe [README.md](README.md#installation-über-hacs): Custom Repository `https://github.com/CharonEJ/dreame-connect`,
-Typ **Integration**, Version `v2.0.3-ju.1` herunterladen, **HA neu starten**.
+Typ **Integration**, Version `v2.0.3-fork.1` herunterladen, **HA neu starten**.
 
 ## 8. Neu einrichten
 **Einstellungen → Geräte & Dienste → Integration hinzufügen → Dreame Vacuum**, Konto-Typ wählen, anmelden, Gerät

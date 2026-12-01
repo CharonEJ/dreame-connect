@@ -1,9 +1,7 @@
 {
   "domain": "dreame_vacuum",
   "name": "Dreame Vacuum",
-  "codeowners": [
-    "@CharonEJ"
-  ],
+  "codeowners": [],
   "config_flow": true,
   "dependencies": [
     "http"
@@ -18,5 +16,5 @@
     "mini-racer==0.14.1",
     "paho-mqtt"
   ],
-  "version": "v2.0.3-ju.1"
+  "version": "v2.0.3-fork.1"
 }

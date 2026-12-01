@@ -10,7 +10,7 @@ labels: bug
 ## Was hast du erwartet?
 
 ## Umgebung
-- Fork-Version (z. B. `v2.0.3-ju.1`):
+- Fork-Version (z. B. `v2.0.3-fork.1`):
 - Home-Assistant-Version:
 - Gerätemodell (z. B. `dreame.vacuum.r2449k`):
 - Konto-Typ (Dreamehome / Mi Home / lokal):

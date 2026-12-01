@@ -11,7 +11,7 @@ Urheber der Integration ist **Tasshack**. Dieser Fork entfernt nur Teile und erg
 | Tag | `v2.0.3` |
 | Commit | `fec086caf064f2681e8bcc7be20a0d0ef54f444d` |
 | Datum | 03.11.2026 |
-| Fork-Version | `v2.0.3-ju.1` |
+| Fork-Version | `v2.0.3-fork.1` |
 
 Die volle Upstream-Historie ist im Repo enthalten (Remote `upstream`), damit spätere Diffs einfach sind.
 
@@ -59,7 +59,7 @@ geplant). Auf Wunsch wurde trotzdem alles Stream-Bezogene entfernt:
 - Details: [SECURITY-REVIEW.md](SECURITY-REVIEW.md).
 
 ### Abhängigkeiten, Manifest, HACS
-- `manifest.json`: `version` `v2.0.3-ju.1`, `documentation`/`issue_tracker`/`codeowners` auf dieses Repo.
+- `manifest.json`: `version` `v2.0.3-fork.1`, `documentation`/`issue_tracker` auf dieses Repo, `codeowners` leer.
 - Requirements: `pycryptodome==4.7.0`, `mini-racer==0.14.1` gepinnt. `python-miio>=0.5.12` als Mindestversion, weil HA es selbst festlegt. `numpy` und `paho-mqtt` ungepinnt, weil HA sie festlegt. Entfernt werden konnte keine Abhängigkeit.
 - `hacs.json`: ohne `zip_release`. HACS installiert direkt aus dem Release-Tag.
 - Domain unverändert `dreame_vacuum`, damit die Entities kompatibel bleiben.

@@ -10,7 +10,7 @@ Regel: ein Commit pro Schritt, erledigte Schritte hier abhaken.
 - [x] 1. Branch auf `v2.0.3` setzen (volle Upstream-Historie, Remote `upstream`), PLAN.md und CLAUDE.md (Projektregeln) hinzufügen.
 - [x] 2. Klären, ob HACS private Custom Repositories unterstützt; Ergebnis in PLAN.md festhalten.
   - Ergebnis: **HACS unterstützt keine privaten Repos** („Private GitHub repositories can not be used with HACS at all.“, hacs/documentation `source/docs/faq/private_repositories.md`, Stand 17.10.2026).
-  - `CharonEJ/dreame-connect` ist derzeit **privat** und muss vor der HACS-Installation öffentlich werden (Teil von Schritt 22, 🛑).
+  - Dieses Repo ist derzeit **privat** und muss vor der HACS-Installation öffentlich werden (Teil von Schritt 22, 🛑).
   - `zip_release` braucht ein hochgeladenes Zip-Asset pro Release. Ohne `zip_release` lädt HACS `custom_components/dreame_vacuum` direkt aus dem Release-Tag. Entscheidung in Schritt 14.
 
 ## Phase B – Lizenzmodul und Karte entfernen
@@ -55,9 +55,9 @@ Regel: ein Commit pro Schritt, erledigte Schritte hier abhaken.
   - `numpy` (HA: `==2.3.2`) und `paho-mqtt` (HA: `==2.1.0`) bleiben ungepinnt, damit HA die Version vorgibt.
   - Gepinnt: `pycryptodome==4.7.0` (HA-Constraint `>=3.6.6`, API geprüft), `python-miio>=0.5.12` (HA hängt über seine `xiaomi_miio`-Integration selbst an `==0.5.12`, hassfest verlangt deshalb eine Mindestversion statt eines Pins), `mini-racer==0.14.1` (musllinux-Wheels für x86_64 und aarch64 unter cp3.14 vorhanden, kein manylinux-Wheel für 3.14).
   - Von HA bereitgestellt, nicht im Manifest: cryptography, pyopenssl, certifi, Pillow, requests, aiohttp.
-- [x] 14. `manifest.json`: `version` → `v2.0.3-ju.1`, `documentation`/`issue_tracker`/`codeowners` → eigenes Repo. `hacs.json` anpassen (Zip-Release beibehalten oder nicht, siehe Schritt 19).
+- [x] 14. `manifest.json`: `version` → `v2.0.3-fork.1`, `documentation`/`issue_tracker` → dieses Repo, `codeowners` leer. `hacs.json` anpassen (Zip-Release beibehalten oder nicht, siehe Schritt 19).
   - `hacs.json`: `zip_release`/`filename` entfernt. HACS lädt `custom_components/dreame_vacuum` direkt aus dem Release-Tag, so braucht es kein selbstgebautes Zip-Asset und der Inhalt entspricht genau dem geprüften Git-Stand. Name: „Dreame Vacuum (bereinigter Fork)“.
-  - `dreame/__init__.py` `VERSION = "v2.0.3"` bleibt (upstream-Semantik für die Options-Migration), nur `manifest.json` trägt `-ju.1`.
+  - `dreame/__init__.py` `VERSION = "v2.0.3"` bleibt (upstream-Semantik für die Options-Migration), nur `manifest.json` trägt `-fork.1`.
 
 ## Phase E – Sicherheits-Review
 - [x] 15. SECURITY-REVIEW.md: Endpunkte, `requires_auth = False`, eval/exec/compile/importlib/marshal/pickle/Base64/zlib/subprocess/Downloads, MiniRacer (welches JS, Netz-/Dateizugriff), große Blobs in `dreame/resources.py` (bis 11 MB pro Zeile, vermutlich Icons/Kartengrafik), Umgang mit Zugangsdaten.
@@ -87,5 +87,5 @@ Regel: ein Commit pro Schritt, erledigte Schritte hier abhaken.
 
 ## Phase H – Veröffentlichung
 - [ ] 22. 🛑 Repo anlegen bzw. pushen (nach deinem OK).
-- [ ] 23. 🛑 Tag `v2.0.3-ju.1` und GitHub-Release mit Changelog (nach deinem OK).
+- [ ] 23. 🛑 Tag `v2.0.3-fork.1` und GitHub-Release mit Changelog (nach deinem OK).
 - [ ] 24. Abschlussbericht.

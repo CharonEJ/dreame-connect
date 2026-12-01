@@ -8,7 +8,7 @@ Die festgelegte Upstream-Basis steht in `FORK.md` (Tag und Commit-Hash).
   (`frontend.py`, DVC-Key) und ohne Live-Kamera-Streaming.
 - Alles andere bleibt wie upstream: Steuerung, Räume, Karte als camera-Entity (gerendertes Bild, kein Video),
   Sensoren, Verbrauchsmaterial.
-- Die Domain bleibt `dreame_vacuum`. Versionen heißen `v<upstream-version>-ju.N`.
+- Die Domain bleibt `dreame_vacuum`. Versionen heißen `v<upstream-version>-fork.N`.
 
 ## Harte Regeln
 1. **Kein** Code, der Server des Upstream-Autors kontaktiert (`*.tasshack.com` o. ä.), eigene Dateien hasht
@@ -37,7 +37,7 @@ Die festgelegte Upstream-Basis steht in `FORK.md` (Tag und Commit-Hash).
   3. `SECURITY-REVIEW.md` vollständig aktualisieren (Endpunkte, Views, Blobs inkl. `DREAME_STRINGS`, MiniRacer-JS,
      Zugangsdaten und Logs, Restrisiken).
   4. `FORK.md` (Basis-Tag, Commit-Hash, Datum, Änderungsliste) und `manifest.json`-Version
-     (`v<upstream-version>-ju.1`; bei Fork-eigenen Folge-Releases auf derselben Basis `-ju.2`, `-ju.3` …) setzen.
+     (`v<upstream-version>-fork.1`; bei Fork-eigenen Folge-Releases auf derselben Basis `-fork.2`, `-fork.3` …) setzen.
   5. Push, Tag und GitHub-Release mit Changelog **nur nach OK des Nutzers**.
 
 ## Arbeitsweise

@@ -17,7 +17,7 @@ Prüfung in [SECURITY-REVIEW.md](SECURITY-REVIEW.md).
 
 1. HACS → oben rechts **⋮** → **Benutzerdefinierte Repositories**
 2. Repository: `https://github.com/CharonEJ/dreame-connect`, Typ: **Integration** → **Hinzufügen**
-3. „Dreame Vacuum (bereinigter Fork)“ öffnen → **Herunterladen** → Version `v2.0.3-ju.1` wählen
+3. „Dreame Vacuum (bereinigter Fork)“ öffnen → **Herunterladen** → Version `v2.0.3-fork.1` wählen
 4. Home Assistant neu starten
 5. **Einstellungen → Geräte & Dienste → Integration hinzufügen → Dreame Vacuum**
 
