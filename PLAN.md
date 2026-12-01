@@ -96,6 +96,7 @@ Regel: ein Commit pro Schritt, erledigte Schritte hier abhaken.
   - Bewusst **nicht** geändert: `map.py:9950` (F634, Tupel im `if` → Raum-Layer werden immer neu gerendert). Ohne das Komma würden Änderungen an `scale`, `dimensions` und `cleaning_sequence` nicht erkannt; reine Performance-Frage, Verhalten bleibt wie upstream.
 
 ## Phase H – Veröffentlichung
-- [ ] 22. 🛑 Repo anlegen bzw. pushen (nach deinem OK).
-- [ ] 23. 🛑 Tag `v2.0.3-fork.1` und GitHub-Release mit Changelog (nach deinem OK).
-- [ ] 24. Abschlussbericht.
+- [x] 22. 🛑 Repo anlegen bzw. pushen (nach deinem OK).
+  - OK erteilt: Repo öffentlich, `main` als Standard-Branch. KI-Hinweis in README, FORK.md, SECURITY-REVIEW.md und Release-Notes.
+- [x] 23. 🛑 Tag `v2.0.3-fork.1` und GitHub-Release mit Changelog (nach deinem OK).
+- [x] 24. Abschlussbericht.

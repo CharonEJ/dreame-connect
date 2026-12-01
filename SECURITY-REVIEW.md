@@ -1,5 +1,12 @@
 # Sicherheits-Review
 
+> [!CAUTION]
+> **Mit KI erstellt, ohne Gewähr.** Die Änderungen dieses Forks (Entfernen von Lizenz-Client, Streaming und
+> Hindernisfotos, Log-Schwärzung, Sicherheits-Review, Doku und Skripte) wurden mithilfe von KI (Claude von Anthropic)
+> erstellt. Sie wurden nur eingeschränkt getestet, ohne echtes Gerät und ohne echten Cloud-Login, und können Fehler
+> enthalten. Dieses Review ist **kein** professionelles Audit. Nutzung auf eigene Gefahr; es gilt der
+> Gewährleistungsausschluss der MIT-Lizenz. Fehler bitte als Issue melden.
+
 | | |
 |---|---|
 | Stand des Codes | Upstream `v2.0.3` (`fec086caf064f2681e8bcc7be20a0d0ef54f444d`) plus die Änderungen dieses Forks bis `v2.0.3-fork.1` |

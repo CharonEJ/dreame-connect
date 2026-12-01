@@ -13,6 +13,13 @@ Prüfung in [SECURITY-REVIEW.md](SECURITY-REVIEW.md).
 > **Nicht parallel zur Original-Integration installieren.** Beide nutzen die Domain `dreame_vacuum`.
 > Umstieg: siehe [MIGRATION.md](MIGRATION.md).
 
+> [!CAUTION]
+> **Mit KI erstellt, ohne Gewähr.** Die Änderungen dieses Forks (Entfernen von Lizenz-Client, Streaming und
+> Hindernisfotos, Log-Schwärzung, Sicherheits-Review, Doku und Skripte) wurden mithilfe von KI (Claude von Anthropic)
+> erstellt. Sie wurden nur eingeschränkt getestet, ohne echtes Gerät und ohne echten Cloud-Login, und können Fehler
+> enthalten. Das Sicherheits-Review ist **kein** professionelles Audit. Nutzung auf eigene Gefahr; es gilt der
+> Gewährleistungsausschluss der MIT-Lizenz. Fehler bitte als Issue melden.
+
 ## Installation über HACS
 
 1. HACS → oben rechts **⋮** → **Benutzerdefinierte Repositories**

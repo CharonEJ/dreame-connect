@@ -4,6 +4,13 @@ Dieses Repository ist ein bereinigter, eigenständig gepflegter Fork von
 [Tasshack/dreame-vacuum](https://github.com/Tasshack/dreame-vacuum) (MIT-Lizenz, © 2022 Tasshack).
 Urheber der Integration ist **Tasshack**. Dieser Fork entfernt nur Teile und ergänzt keine Funktionen.
 
+> [!CAUTION]
+> **Mit KI erstellt, ohne Gewähr.** Die Änderungen dieses Forks (Entfernen von Lizenz-Client, Streaming und
+> Hindernisfotos, Log-Schwärzung, Sicherheits-Review, Doku und Skripte) wurden mithilfe von KI (Claude von Anthropic)
+> erstellt. Sie wurden nur eingeschränkt getestet, ohne echtes Gerät und ohne echten Cloud-Login, und können Fehler
+> enthalten. Das Sicherheits-Review ist **kein** professionelles Audit. Nutzung auf eigene Gefahr; es gilt der
+> Gewährleistungsausschluss der MIT-Lizenz. Fehler bitte als Issue melden.
+
 ## Upstream-Basis
 
 | | |
