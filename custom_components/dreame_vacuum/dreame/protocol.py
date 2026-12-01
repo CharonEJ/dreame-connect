@@ -67,6 +67,28 @@ z0PJitlGIfun4TuQQhVCf5B2aA==
 _LOGGER = logging.getLogger(__name__)
 
 
+def redact_url(url: Any) -> Any:
+    """Strip query string and fragment from a URL before logging it.
+
+    Signed cloud download URLs carry temporary access tokens in their query string.
+    """
+    if not isinstance(url, str) or "?" not in url and "#" not in url:
+        return url
+    parts = urlsplit(url)
+    return parts._replace(query="<redacted>" if parts.query else "", fragment="").geturl()
+
+
+def redact_urls(data: Any) -> Any:
+    """Return a copy of data with every URL-like string redacted (see redact_url)."""
+    if isinstance(data, dict):
+        return {k: redact_urls(v) for k, v in data.items()}
+    if isinstance(data, (list, tuple)):
+        return [redact_urls(v) for v in data]
+    if isinstance(data, str) and data.startswith(("http://", "https://")):
+        return redact_url(data)
+    return data
+
+
 def _run_callback(callback, response) -> None:
     """Run an async request callback without letting it kill the worker thread."""
     if not callback:
@@ -1474,7 +1496,7 @@ class DreameVacuumDreameHomeCloudProtocol:
                 if status == 200:
                     return content
             except Exception as ex:
-                _LOGGER.warning("Unable to get file at %s: %s", url, ex)
+                _LOGGER.warning("Unable to get file at %s: %s", redact_url(url), redact_url(str(ex)))
             retries = retries + 1
         return None
 
@@ -2337,7 +2359,7 @@ class DreameVacuumMiHomeCloudProtocol:
                 response = self._get_session().get(url, timeout=6)
             except Exception as ex:
                 response = None
-                _LOGGER.warning("Unable to get file at %s: %s", url, ex)
+                _LOGGER.warning("Unable to get file at %s: %s", redact_url(url), redact_url(str(ex)))
             if response is not None and response.status_code == 200:
                 return response.content
             retries = retries + 1
@@ -2345,7 +2367,7 @@ class DreameVacuumMiHomeCloudProtocol:
 
     def get_file_url(self, object_name: str = "") -> Any:
         api_response = self._api_call(f'home/getfileurl{("_v3" if self._v3 else "")}', {"obj_name": object_name})
-        _LOGGER.debug("Get file url result: %s = %s", object_name, api_response)
+        _LOGGER.debug("Get file url result: %s = %s", object_name, redact_urls(api_response))
         if api_response is None or not api_response.get("result") or "url" not in api_response["result"]:
             if api_response and api_response.get("code") == -8 and self._v3:
                 _LOGGER.info("get_file_url fallback to V2")
@@ -2360,7 +2382,7 @@ class DreameVacuumMiHomeCloudProtocol:
             f'v2/home/get_interim_file_url{("_pro" if self._v3 else "")}',
             {"obj_name": object_name},
         )
-        _LOGGER.debug("Get interim file url result: %s = %s", object_name, api_response)
+        _LOGGER.debug("Get interim file url result: %s = %s", object_name, redact_urls(api_response))
         if api_response is None or not api_response.get("result") or "url" not in api_response["result"]:
             if api_response and api_response.get("code") == -8 and self._v3:
                 _LOGGER.info("get_interim_file_url fallback to V2")
