@@ -20,7 +20,8 @@ Regel: ein Commit pro Schritt, erledigte Schritte hier abhaken.
 - [x] 6. `coordinator.py`, `diagnostics.py` und alle übrigen Stellen: Frontend- und DVC-Bezüge entfernen.
 - [x] 7. `strings.json` und `translations/*.json`: DVC-Schritt und Texte entfernen (alle Sprachen, JSON muss gültig bleiben).
   - Entfernt: `config.step.dvc`, `invalid_key`, `dvc_key*`, `enter_dvc_key`, `get_dvc_key`. Die übrigen `entity_component.frontend_*`-Texte bleiben vorerst, weil `entity.py`, `camera.py` und `coordinator.raise_error` sie als Übersetzungsquelle nutzen. Offene Entscheidung: s. Abschlussbericht.
-- [ ] 8. Root-Skript `install` (lädt Releases von Tasshack) entfernen. `manifest.json`: `after_dependencies: lovelace` und `dependencies: http` entfernen, falls nach 3–7 nicht mehr nötig. Restsuche nach `tasshack`, Hashing eigener Dateien, Entschlüsselung, Kauf- oder Werbehinweisen. 🛑 bei Unklarheit.
+- [x] 8. Root-Skript `install` (lädt Releases von Tasshack) entfernen. `manifest.json`: `after_dependencies: lovelace` und `dependencies: http` entfernen, falls nach 3–7 nicht mehr nötig. Restsuche nach `tasshack`, Hashing eigener Dateien, Entschlüsselung, Kauf- oder Werbehinweisen. 🛑 bei Unklarheit.
+  - `dependencies: http` bleibt: `camera.py` registriert HTTP-Views für Kartendaten. Keine weiteren Tasshack-Server, kein Hashing eigener Dateien, keine Kauf- oder Werbehinweise gefunden. Base64- und zlib-Stellen sowie die Entschlüsselung in `dreame/` gehören zum Geräte- und Cloud-Protokoll, sie kommen in Schritt 15.
 
 ## Phase C – Live-Kamera-Streaming entfernen
 - [ ] 9. Bestandsaufnahme Streaming (Upstream-Issue #1933): `camera.py`, `coordinator.py`, `dreame/device.py`, `dreame/protocol.py`, Services. Liste der Funde. 🛑, wenn etwas auch von Kernfunktionen genutzt wird.
