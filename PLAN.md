@@ -14,7 +14,7 @@ Regel: ein Commit pro Schritt, erledigte Schritte hier abhaken.
   - `zip_release` braucht ein hochgeladenes Zip-Asset pro Release. Ohne `zip_release` lädt HACS `custom_components/dreame_vacuum` direkt aus dem Release-Tag. Entscheidung in Schritt 14.
 
 ## Phase B – Lizenzmodul und Karte entfernen
-- [ ] 3. `frontend.py` löschen, `import_module`-Lader und `setup`/`remove`-Aufrufe in `__init__.py` entfernen.
+- [x] 3. `frontend.py` löschen, `import_module`-Lader und `setup`/`remove`-Aufrufe in `__init__.py` entfernen.
 - [ ] 4. `const.py`: `FRONTEND` (ca. 240 KB Base64/gzip), `DVC` (PNG-Werbebild), `CONF_DVC_KEY` und Verwandtes entfernen.
 - [x] 5. `config_flow.py`: Schritt `dvc`, DVC-Key-Feld in den Optionen, Link/Bild zu dvc.tasshack.com entfernen. Alte Options-Keys (`dvc_key` …) werden toleriert und ignoriert.
 - [x] 6. `coordinator.py`, `diagnostics.py` und alle übrigen Stellen: Frontend- und DVC-Bezüge entfernen.
