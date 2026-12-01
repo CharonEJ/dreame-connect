@@ -1347,7 +1347,9 @@ class DreameVacuumDreameHomeCloudProtocol:
                         **data,
                     }
                 else:
-                    _LOGGER.debug("Get Device OTC Info Retrying with fallback... (%s)", response)
+                    _LOGGER.debug(
+                        "Get Device OTC Info Retrying with fallback... (keys: %s)", list(response["data"])
+                    )
                     devices = self.get_devices()
                     if devices is not None:
                         found = list(

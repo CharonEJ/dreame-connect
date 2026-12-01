@@ -45,7 +45,7 @@ Die Hostnamen stehen nicht im Klartext, sondern in der zlib/Base64-kodierten Str
 ### 1.4 Sonstiges
 
 - **Keine** weiteren Hosts, festen IP-Adressen oder MQTT-Broker gefunden.
-- `dreame/map.py:4106` enthält einen Link auf den Upstream-Issue-Tracker auf GitHub. Er steht **nur im Text einer Log-Meldung** und wird nicht aufgerufen.
+- Der Upstream-Issue-Link in der Fehlermeldung `dreame/map.py:4106` wurde entfernt. Im Code stehen keine weiteren GitHub-URLs.
 - Die eingebetteten Daten wurden vollständig dekodiert: 497 PNG, 2 GIF, 2 TTF-Schriften (`MAP_FONT*`), zwei JSON-Tabellen (`DEVICE_INFO` in `dreame/const.py:732` mit Gerätefähigkeiten, ohne URLs; `DREAME_STRINGS`, s. o.), eine Standardkarte im Valetudo-JSON-Format (`dreame/resources.py:201`, ohne URLs) und das MiniRacer-JavaScript (Abschnitt 4). Nichts davon ist ausführbarer Python-Code.
 - **Entfernt** (gegenüber upstream): `api.tasshack.com` sowie die Links auf `dvc.tasshack.com`, `dreame-vacuum-card.tasshack.com` und `dreame-vacuum.tasshack.com` (Doku-Link im Manifest).
 
@@ -115,6 +115,8 @@ Die URLs mit Kamera-Token stehen in Entity-Attributen. `recorder.py` schließt d
 - Passwort, Gerätetoken, Access- und Refresh-Token werden auf **keinem** Log-Level ausgegeben (alle `LOGGER`-Aufrufe geprüft).
 - **Behoben:** Signierte Download-URLs (Dreame/Xiaomi-Objektspeicher) mit temporären Zugriffstoken im Query-String wurden auf info/warning/debug geloggt (`dreame/map.py:579`, `:583`, `:1279`, `dreame/protocol.py:1499`, `:2362`, `:2370`, `:2385`). Neue Helfer `redact_url`/`redact_urls` (`dreame/protocol.py:70` ff.) ersetzen den Query-String jetzt durch `<redacted>`.
 - Fehlgeschlagene Logins loggen die Fehlerantwort des Servers (`dreame/protocol.py:1262/1266`). Sie enthält keine Zugangsdaten.
+- **Vorsorglich:** Der Debug-Log beim OTC-Fallback (`dreame/protocol.py:1350`) gibt nur noch die Schlüssel der Antwort aus, nicht mehr die ganze Antwort von `devOTCInfo`.
+- **Behoben (Upstream-Fehler):** `DreameVacuumDeviceInfo.__repr__` (`dreame/device.py:11132`) warf einen TypeError und hatte ein `token:`-Feld. Das Feld ist jetzt entfernt.
 - Nicht unterstützte Geräte werden vor dem Loggen um IDs, MAC, UID und Namen bereinigt (`dreame/protocol.py:1297–1321`).
 - Die Diagnose-Downloads filtern `password`, `token`, `auth_key`, `username`, `did`, `mac`, `host`, `dvc_key` und mehr heraus (`diagnostics.py:30`).
 
