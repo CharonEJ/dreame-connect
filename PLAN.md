@@ -55,7 +55,9 @@ Regel: ein Commit pro Schritt, erledigte Schritte hier abhaken.
   - `numpy` (HA: `==2.3.2`) und `paho-mqtt` (HA: `==2.1.0`) bleiben ungepinnt, damit HA die Version vorgibt.
   - Gepinnt: `pycryptodome==4.7.0` (HA-Constraint `>=3.6.6`, API geprüft), `python-miio==0.5.12` (neueste Version, nicht in den Constraints), `mini-racer==0.14.1` (musllinux-Wheels für x86_64 und aarch64 unter cp3.14 vorhanden, kein manylinux-Wheel für 3.14).
   - Von HA bereitgestellt, nicht im Manifest: cryptography, pyopenssl, certifi, Pillow, requests, aiohttp.
-- [ ] 14. `manifest.json`: `version` → `v2.0.3-ju.1`, `documentation`/`issue_tracker`/`codeowners` → eigenes Repo. `hacs.json` anpassen (Zip-Release beibehalten oder nicht, siehe Schritt 19).
+- [x] 14. `manifest.json`: `version` → `v2.0.3-ju.1`, `documentation`/`issue_tracker`/`codeowners` → eigenes Repo. `hacs.json` anpassen (Zip-Release beibehalten oder nicht, siehe Schritt 19).
+  - `hacs.json`: `zip_release`/`filename` entfernt. HACS lädt `custom_components/dreame_vacuum` direkt aus dem Release-Tag, so braucht es kein selbstgebautes Zip-Asset und der Inhalt entspricht genau dem geprüften Git-Stand. Name: „Dreame Vacuum (bereinigter Fork)“.
+  - `dreame/__init__.py` `VERSION = "v2.0.3"` bleibt (upstream-Semantik für die Options-Migration), nur `manifest.json` trägt `-ju.1`.
 
 ## Phase E – Sicherheits-Review
 - [ ] 15. SECURITY-REVIEW.md: Endpunkte, `requires_auth = False`, eval/exec/compile/importlib/marshal/pickle/Base64/zlib/subprocess/Downloads, MiniRacer (welches JS, Netz-/Dateizugriff), große Blobs in `dreame/resources.py` (bis 11 MB pro Zeile, vermutlich Icons/Kartengrafik), Umgang mit Zugangsdaten.
