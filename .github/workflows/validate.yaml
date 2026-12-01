@@ -43,5 +43,7 @@ jobs:
           check 'requires_auth *= *False' 'HTTP-View ohne Anmeldung'
           check 'STREAM_VIDEO|STREAM_AUDIO|call_stream_' 'Kamera-Streaming'
           check 'CameraObstacleView|obstacle_image\(' 'KI-Hindernisfotos'
+          check 'CameraResourcesView|camera_resources_proxy' 'offener Ressourcen-Endpunkt'
+          check 'github\.com/Tasshack' 'Upstream-Issue-Links im Code'
           check '(^|[^.[:alnum:]_])(eval|exec|compile)\(|__import__|(^|[^[:alnum:]_])import_module\(|marshal\.|pickle\.|subprocess|os\.system' 'dynamische Code-Ausführung'
           exit $fail
