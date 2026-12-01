@@ -36,7 +36,7 @@ EXCLUDED_KEYS = [
     "ap",
     "auth_key",
     "did",
-    "dvc_key",
+    "dvc_key",  # Altlast aus Upstream-Options, weiterhin aus Diagnosen herausfiltern
     "host",
     "last_updated_time",
     "mac",
