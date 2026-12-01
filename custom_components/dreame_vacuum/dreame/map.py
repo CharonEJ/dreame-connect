@@ -4103,7 +4103,7 @@ class DreameVacuumMapDecoder:
         except Exception as ex:
             if key is not None and not iv:
                 _LOGGER.error(
-                    f"Map data decryption failed: {ex}. Private key might be missing, please report this issue with your device model https://github.com/Tasshack/dreame-vacuum/issues/new?assignees=Tasshack&labels=bug&template=bug_report.md&title=Map%20data%20decryption%20failed"
+                    f"Map data decryption failed: {ex}. Private key might be missing, please report this issue with your device model"
                 )
             else:
                 _LOGGER.error("Map data decompression failed: %s\n%s", ex, raw_data)
