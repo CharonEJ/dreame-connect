@@ -1,17 +1,47 @@
 name: Validate
 
 on:
-  push: 
+  push:
   pull_request:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "17 3 * * 1"
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   validate-hacs:
-    runs-on: "ubuntu-latest"
+    runs-on: ubuntu-latest
     steps:
       - name: HACS validation
-        uses: "hacs/action@main"
+        uses: hacs/action@main
         with:
-          category: "integration"
+          category: integration
+
+  fork-guard:
+    # Stellt sicher, dass die in FORK.md entfernten Teile nicht zurückkommen.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: compileall
+        run: python -m compileall -q custom_components
+      - name: Verbotene Muster
+        run: |
+          set -u
+          fail=0
+          check() {
+            if grep -rInE --include='*.py' --include='*.json' --include='*.yaml' "$1" custom_components; then
+              echo "::error::Verbotenes Muster gefunden: $2"; fail=1
+            fi
+          }
+          test -e custom_components/dreame_vacuum/frontend.py && { echo "::error::frontend.py ist zurück"; fail=1; }
+          check 'tasshack\.com' 'Server des Upstream-Autors'
+          check 'requires_auth *= *False' 'HTTP-View ohne Anmeldung'
+          check 'STREAM_VIDEO|STREAM_AUDIO|call_stream_' 'Kamera-Streaming'
+          check 'CameraObstacleView|obstacle_image\(' 'KI-Hindernisfotos'
+          check '(^|[^.[:alnum:]_])(eval|exec|compile)\(|__import__|(^|[^[:alnum:]_])import_module\(|marshal\.|pickle\.|subprocess|os\.system' 'dynamische Code-Ausführung'
+          exit $fail
