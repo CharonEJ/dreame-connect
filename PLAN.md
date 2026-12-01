@@ -53,7 +53,7 @@ Regel: ein Commit pro Schritt, erledigte Schritte hier abhaken.
   - Referenz: HA **2026.11.3** (neuestes stabiles Release am 01.12.2026, Python 3.14), `homeassistant/package_constraints.txt`.
   - Unverändert gebraucht: numpy (Karten-Rendering), pycryptodome (Cloud-Protokoll), python-miio (lokales miIO-Protokoll), mini-racer (JS-Kartenoptimierer), paho-mqtt (Dreame-Cloud-Push). Entfernen ließ sich keins.
   - `numpy` (HA: `==2.3.2`) und `paho-mqtt` (HA: `==2.1.0`) bleiben ungepinnt, damit HA die Version vorgibt.
-  - Gepinnt: `pycryptodome==4.7.0` (HA-Constraint `>=3.6.6`, API geprüft), `python-miio==0.5.12` (neueste Version, nicht in den Constraints), `mini-racer==0.14.1` (musllinux-Wheels für x86_64 und aarch64 unter cp3.14 vorhanden, kein manylinux-Wheel für 3.14).
+  - Gepinnt: `pycryptodome==4.7.0` (HA-Constraint `>=3.6.6`, API geprüft), `python-miio>=0.5.12` (HA hängt über seine `xiaomi_miio`-Integration selbst an `==0.5.12`, hassfest verlangt deshalb eine Mindestversion statt eines Pins), `mini-racer==0.14.1` (musllinux-Wheels für x86_64 und aarch64 unter cp3.14 vorhanden, kein manylinux-Wheel für 3.14).
   - Von HA bereitgestellt, nicht im Manifest: cryptography, pyopenssl, certifi, Pillow, requests, aiohttp.
 - [x] 14. `manifest.json`: `version` → `v2.0.3-ju.1`, `documentation`/`issue_tracker`/`codeowners` → eigenes Repo. `hacs.json` anpassen (Zip-Release beibehalten oder nicht, siehe Schritt 19).
   - `hacs.json`: `zip_release`/`filename` entfernt. HACS lädt `custom_components/dreame_vacuum` direkt aus dem Release-Tag, so braucht es kein selbstgebautes Zip-Asset und der Inhalt entspricht genau dem geprüften Git-Stand. Name: „Dreame Vacuum (bereinigter Fork)“.
@@ -70,7 +70,14 @@ Regel: ein Commit pro Schritt, erledigte Schritte hier abhaken.
   - Import-Test: alle 23 Module importieren in einer venv mit `homeassistant==2026.11.3`, Python 3.14.6 und den gepinnten Requirements.
   - ruff: im Repo nicht konfiguriert (upstream auch nicht). Mit den Standardregeln: Fork 1026 Befunde, upstream v2.0.3 1061, also keine neuen. Zwei Befunde sind schon upstream echte Bugs: `dreame/device.py:11132` (F507, %-Format mit 5 Platzhaltern und 4 Werten) und `dreame/map.py:9950` (F634, `if (…,)` immer wahr). Nicht angefasst.
 - [x] 18. GitHub Actions: hassfest und HACS-Validierung (Upstream-Workflows anpassen, Issue-Templates zur Karte entfernen).
-- [ ] 19. Wenn möglich: HA im Docker-Container starten, prüfen, ob die Integration lädt und der Config-Flow erscheint. Sonst klar dokumentieren, dass das nicht ging.
+- [x] 19. Wenn möglich: HA im Docker-Container starten, prüfen, ob die Integration lädt und der Config-Flow erscheint. Sonst klar dokumentieren, dass das nicht ging.
+  - Docker war nicht möglich: GHCR-Downloads sind in dieser Umgebung gesperrt, Docker Hub antwortete mit 429 (Ratenbegrenzung).
+  - Stattdessen lief **HA 2026.11.3 als echte Instanz aus einer venv** (Python 3.14.6, eigenes Config-Verzeichnis, Integration unter `custom_components/`):
+    - Die Integration lädt, der Config-Flow erscheint (`user` → Konto-Typ `dreame`/`mi`/`mova`/`trouver`/`local` → jeweils das richtige Login-Formular).
+    - Ein Config-Entry im alten Upstream-Format mit `dvc_key` in den Options führt zu `setup_retry` (Gerät absichtlich nicht erreichbar), nicht zum Absturz. Der Options-Flow öffnet und speichert ohne DVC-Feld.
+    - `/dreame_vacuum/frontend.js`, `/api/camera_resources_proxy/…` und `/api/camera_map_obstacle_proxy/…` liefern 404.
+    - Im HA-Log kommt „tasshack“ nicht vor.
+  - Nicht getestet (kein Gerät, keine Zugangsdaten): Cloud-Login, Gerätesteuerung, Karten-Rendering mit echten Daten.
 
 ## Phase G – Doku und Update-Prozess
 - [ ] 20. FORK.md (Basis, vollständige Änderungsliste, Begründung), README (kurz, HACS, „nicht parallel zum Original“, Streaming-Hinweis), MIGRATION.md, LICENSE (MIT, Tasshack als Urheber).
