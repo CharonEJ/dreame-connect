@@ -18,7 +18,8 @@ Regel: ein Commit pro Schritt, erledigte Schritte hier abhaken.
 - [x] 4. `const.py`: `FRONTEND` (ca. 240 KB Base64/gzip), `DVC` (PNG-Werbebild), `CONF_DVC_KEY` und Verwandtes entfernen.
 - [x] 5. `config_flow.py`: Schritt `dvc`, DVC-Key-Feld in den Optionen, Link/Bild zu dvc.tasshack.com entfernen. Alte Options-Keys (`dvc_key` …) werden toleriert und ignoriert.
 - [x] 6. `coordinator.py`, `diagnostics.py` und alle übrigen Stellen: Frontend- und DVC-Bezüge entfernen.
-- [ ] 7. `strings.json` und `translations/*.json`: DVC-Schritt und Texte entfernen (alle Sprachen, JSON muss gültig bleiben).
+- [x] 7. `strings.json` und `translations/*.json`: DVC-Schritt und Texte entfernen (alle Sprachen, JSON muss gültig bleiben).
+  - Entfernt: `config.step.dvc`, `invalid_key`, `dvc_key*`, `enter_dvc_key`, `get_dvc_key`. Die übrigen `entity_component.frontend_*`-Texte bleiben vorerst, weil `entity.py`, `camera.py` und `coordinator.raise_error` sie als Übersetzungsquelle nutzen. Offene Entscheidung: s. Abschlussbericht.
 - [ ] 8. Root-Skript `install` (lädt Releases von Tasshack) entfernen. `manifest.json`: `after_dependencies: lovelace` und `dependencies: http` entfernen, falls nach 3–7 nicht mehr nötig. Restsuche nach `tasshack`, Hashing eigener Dateien, Entschlüsselung, Kauf- oder Werbehinweisen. 🛑 bei Unklarheit.
 
 ## Phase C – Live-Kamera-Streaming entfernen
