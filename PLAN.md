@@ -24,10 +24,24 @@ Regel: ein Commit pro Schritt, erledigte Schritte hier abhaken.
   - `dependencies: http` bleibt: `camera.py` registriert HTTP-Views für Kartendaten. Keine weiteren Tasshack-Server, kein Hashing eigener Dateien, keine Kauf- oder Werbehinweise gefunden. Base64- und zlib-Stellen sowie die Entschlüsselung in `dreame/` gehören zum Geräte- und Cloud-Protokoll, sie kommen in Schritt 15.
 
 ## Phase C – Live-Kamera-Streaming entfernen
-- [ ] 9. Bestandsaufnahme Streaming (Upstream-Issue #1933): `camera.py`, `coordinator.py`, `dreame/device.py`, `dreame/protocol.py`, Services. Liste der Funde. 🛑, wenn etwas auch von Kernfunktionen genutzt wird.
+- [x] 9. Bestandsaufnahme Streaming (Upstream-Issue #1933): `camera.py`, `coordinator.py`, `dreame/device.py`, `dreame/protocol.py`, Services. Liste der Funde. 🛑, wenn etwas auch von Kernfunktionen genutzt wird.
+  - **Befund:** Issue #1933 (19.10.2026) ist eine Machbarkeitsstudie. Stream-Start und HA-Relay sind dort *angekündigt*, in v2.0.3 gibt es im Python-Teil aber **keinen** Stream-Start, kein Relay, keine WebRTC- oder Stream-Views und keine Stream-Services. Der Player-Client steckt laut Maintainer in der (entfernten) Karte.
+  - Vorhandene Bausteine:
+    - `dreame/device.py:3757` `call_stream_audio_action`, `:3760` `call_stream_video_action`: **nirgends aufgerufen** (toter Code, könnten aber einen Stream starten).
+    - `dreame/device.py:3766` `call_stream_action` und `:3763` `call_stream_property_action`: nur von `set_camera_light_brightness` (`:6177`) genutzt (Einstellung des Fülllichts, startet keinen Stream).
+    - `dreame/types.py:1588-1591`, `:2014-2017` Aktionen `STREAM_VIDEO`, `STREAM_AUDIO`, `STREAM_PROPERTY`, `STREAM_CODE` (siid 10001).
+    - `dreame/types.py:1447-1468`, `:1947-1968` Properties `STREAM_*` (Status, Keep-Alive, PIN-Code usw.). `dreame/device.py:439-449` abonniert sie, `:1764` wertet `STREAM_STATUS` aus.
+    - `sensor.py:153` Sensor „Stream-Status“ (nur lesend: zeigt, ob App oder Cloud gerade streamt).
+    - `dreame/types.py:3037-3039`, `:3139-3141` Fähigkeits-Flags `STREAM_AGORA`/`TX`/`ALI` (nur Info).
+    - `switch.py:416/459/552`, `number.py:148`: Kamera-Einstellungen (Fülllicht, Sprachhinweis beim Streamen) als Geräte-Einstellungen.
+    - `dreame/protocol.py:742/1119` `_stream_key`: speichert `iotId`, wird nicht weiter genutzt (irreführender Name).
+    - `camera.py:779` `handle_async_still_stream`: MJPEG der **gerenderten Karte** (HA-Standard), kein Video.
 - [ ] 10. Stream-Relay, Stream-Entities/-Views und Stream-Services in HA-Schicht entfernen (camera-Entity der Karte bleibt).
 - [ ] 11. Stream-Start, Protokoll- und API-Aufrufe in `dreame/` entfernen, nicht mehr benötigte Abhängigkeiten notieren.
 - [ ] 12. KI-Hindernisfotos: Liste, welcher Code sie abruft und anzeigt. 🛑 Du entscheidest, ich ändere hier nichts.
+  - Abruf: `dreame/map.py:1226` `get_obstacle_image` lädt das Foto erst bei Anfrage, entweder vom Gerät über die Dreame-Cloud-Datei-Bridge (`get_device_file`) oder aus dem Cloud-Speicher (`_get_file_url` → `get_file`), und entschlüsselt es mit AES. Aufrufer: `dreame/device.py:5981` `obstacle_image`, `:5988` `obstacle_history_image`.
+  - Anzeige: `camera.py:176` `CameraObstacleView` (`/api/camera_map_obstacle_proxy/...`) und `camera.py:210` `CameraObstacleHistoryView`, beide mit HA-Authentifizierung über Kamera-Token. `camera.py:858/875/1074` rendern das Foto (Rahmen/Zuschnitt, `dreame/map.py:8909`). `camera.py:1320-1339` schreibt die Foto-URLs ins Attribut `obstacle_picture`.
+  - Geräte-Schalter: `switch.py:263` (`AI_OBSTACLE_IMAGE_UPLOAD`, Upload der Fotos in die App/Cloud) und `switch.py:268` (`AI_OBSTACLE_PICTURE`). Damit lässt sich das Fotografieren am Gerät abschalten.
 
 ## Phase D – Abhängigkeiten und Manifest
 - [ ] 13. Prüfen, welche Requirements noch gebraucht werden (numpy, pycryptodome, python-miio, mini-racer, paho-mqtt), gegen `package_constraints.txt` der aktuellen HA-Version abgleichen, exakt pinnen, wo zulässig, Unnötiges entfernen.
