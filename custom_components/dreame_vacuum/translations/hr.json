@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "Zonsko slaganje"
         }
       },
-      "stream_status": {
-        "name": "Status prijenosa",
-        "state": {
-          "unknown": "Nepoznato",
-          "idle": "U mirovanju",
-          "video": "Video zapis",
-          "audio": "Audio zapis",
-          "recording": "Snimanje"
-        }
-      },
       "tank_filter_left": {
         "name": "Filter spremnika"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "Automatsko dopunjavanje vode"
       },
-      "camera_light_brightness_auto": {
-        "name": "Automatska svjetlina svjetla kamere"
-      },
       "carpet_avoidance": {
         "name": "Izbjegavanje tepiha"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "Izbjegavanje mrlja"
-      },
-      "streaming_voice_prompt": {
-        "name": "Glasovni odzivi (Streaming Voice Prompt)"
       },
       "tight_mopping": {
         "name": "Gusto brisanje"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "Područje automatskog pražnjenja"
-      },
-      "camera_light_brightness": {
-        "name": "Svjetlina svjetla kamere"
       },
       "drying_time": {
         "name": "Vrijeme sušenja"

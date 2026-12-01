@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "划区整理"
         }
       },
-      "stream_status": {
-        "name": "实时串流状态",
-        "state": {
-          "unknown": "未知",
-          "idle": "待机中",
-          "video": "影片",
-          "audio": "音讯",
-          "recording": "录制中"
-        }
-      },
       "tank_filter_left": {
         "name": "水箱滤网"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "自动补水"
       },
-      "camera_light_brightness_auto": {
-        "name": "补光灯自动调节"
-      },
       "carpet_avoidance": {
         "name": "规避地毯"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "重污避障"
-      },
-      "streaming_voice_prompt": {
-        "name": "语音流播"
       },
       "tight_mopping": {
         "name": "精细拖地"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "自动集尘面积"
-      },
-      "camera_light_brightness": {
-        "name": "补光灯亮度"
       },
       "drying_time": {
         "name": "烘干时间"

@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "Aranjare pe zone"
         }
       },
-      "stream_status": {
-        "name": "Status flux",
-        "state": {
-          "unknown": "Necunoscut",
-          "idle": "Inactiv",
-          "video": "Înregistrare video",
-          "audio": "Înregistrare audio",
-          "recording": "Înregistrare"
-        }
-      },
       "tank_filter_left": {
         "name": "Filtru rezervor"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "Reumplere automată cu apă"
       },
-      "camera_light_brightness_auto": {
-        "name": "Luminozitate automată lumină cameră"
-      },
       "carpet_avoidance": {
         "name": "Evitare covoare"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "Evitare pete"
-      },
-      "streaming_voice_prompt": {
-        "name": "Mesaj vocal streaming"
       },
       "tight_mopping": {
         "name": "Ștergere densă cu mopul"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "Zonă golire automată"
-      },
-      "camera_light_brightness": {
-        "name": "Luminozitate lumină cameră"
       },
       "drying_time": {
         "name": "Timp uscare"

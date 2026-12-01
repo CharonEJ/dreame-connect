@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "Zoninis tvarkymas"
         }
       },
-      "stream_status": {
-        "name": "Transliacijos būsena",
-        "state": {
-          "unknown": "Nežinoma",
-          "idle": "Laukia",
-          "video": "Vaizdas",
-          "audio": "Garsas",
-          "recording": "Įrašymas"
-        }
-      },
       "tank_filter_left": {
         "name": "Bako filtras"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "Automatinis vandens papildymas"
       },
-      "camera_light_brightness_auto": {
-        "name": "Automatinis kameros apšvietimo ryškumas"
-      },
       "carpet_avoidance": {
         "name": "Kilimų vengimas"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "Dėmių vengimas"
-      },
-      "streaming_voice_prompt": {
-        "name": "Perduodamas balso nurodymas"
       },
       "tight_mopping": {
         "name": "Tankus plovimas"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "Automatinio ištuštinimo plotas"
-      },
-      "camera_light_brightness": {
-        "name": "Kameros šviesos ryškumas"
       },
       "drying_time": {
         "name": "Džiovinimo laikas"

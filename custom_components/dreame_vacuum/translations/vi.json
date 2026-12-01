@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "Sắp xếp theo vùng"
         }
       },
-      "stream_status": {
-        "name": "Trạng thái truyền phát",
-        "state": {
-          "unknown": "Không rõ",
-          "idle": "Đang chờ",
-          "video": "Video",
-          "audio": "Âm thanh",
-          "recording": "Đang ghi âm"
-        }
-      },
       "tank_filter_left": {
         "name": "Bộ lọc bình nước"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "Tự động nạp nước"
       },
-      "camera_light_brightness_auto": {
-        "name": "Độ sáng đèn camera tự động"
-      },
       "carpet_avoidance": {
         "name": "Tránh thảm"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "Tránh vết bẩn"
-      },
-      "streaming_voice_prompt": {
-        "name": "Lời nhắc giọng nói khi truyền phát"
       },
       "tight_mopping": {
         "name": "Lau sàn dày đặc"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "Vùng tự động đổ rác"
-      },
-      "camera_light_brightness": {
-        "name": "Độ sáng đèn camera"
       },
       "drying_time": {
         "name": "Thời gian sấy"

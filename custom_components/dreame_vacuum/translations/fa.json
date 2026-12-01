@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "چیدمان منطقه‌ای"
         }
       },
-      "stream_status": {
-        "name": "وضعیت استریم",
-        "state": {
-          "unknown": "نامشخص",
-          "idle": "بی‌کار",
-          "video": "ویدئو",
-          "audio": "صدا",
-          "recording": "در حال ضبط"
-        }
-      },
       "tank_filter_left": {
         "name": "فیلتر مخزن"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "پر کردن خودکار آب"
       },
-      "camera_light_brightness_auto": {
-        "name": "روشنایی خودکار چراغ دوربین"
-      },
       "carpet_avoidance": {
         "name": "اجتناب از فرش"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "اجتناب از لکه‌ها"
-      },
-      "streaming_voice_prompt": {
-        "name": "اعلان صوتی پیوسته"
       },
       "tight_mopping": {
         "name": "تی‌کشی متراکم"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "مساحت تخلیه خودکار"
-      },
-      "camera_light_brightness": {
-        "name": "روشنایی چراغ دوربین"
       },
       "drying_time": {
         "name": "زمان خشک شدن"

@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "Organização por zonas"
         }
       },
-      "stream_status": {
-        "name": "Estado da transmissão",
-        "state": {
-          "unknown": "Desconhecido",
-          "idle": "Inativo",
-          "video": "Vídeo",
-          "audio": "Áudio",
-          "recording": "Gravação"
-        }
-      },
       "tank_filter_left": {
         "name": "Filtro do depósito"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "Reabastecimento automático de água"
       },
-      "camera_light_brightness_auto": {
-        "name": "Brilho automático da luz da câmara"
-      },
       "carpet_avoidance": {
         "name": "Evitar tapetes"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "Evitamento de manchas"
-      },
-      "streaming_voice_prompt": {
-        "name": "Aviso de voz em streaming"
       },
       "tight_mopping": {
         "name": "Limpeza densa"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "Área de esvaziamento automático"
-      },
-      "camera_light_brightness": {
-        "name": "Brilho da luz da câmara"
       },
       "drying_time": {
         "name": "Tempo de secagem"

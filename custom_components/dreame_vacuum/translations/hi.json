@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "ज़ोन व्यवस्था"
         }
       },
-      "stream_status": {
-        "name": "स्ट्रीम स्थिति",
-        "state": {
-          "unknown": "अज्ञात",
-          "idle": "निष्क्रिय",
-          "video": "वीडियो",
-          "audio": "ऑडियो",
-          "recording": "रिकॉर्डिंग"
-        }
-      },
       "tank_filter_left": {
         "name": "टैंक फ़िल्टर"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "ऑटो पानी भरना"
       },
-      "camera_light_brightness_auto": {
-        "name": "कैमरा लाइट ऑटो चमक"
-      },
       "carpet_avoidance": {
         "name": "कालीन बचाव"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "दाग परिहार"
-      },
-      "streaming_voice_prompt": {
-        "name": "स्ट्रीमिंग वॉयस प्रॉम्प्ट"
       },
       "tight_mopping": {
         "name": "सघन पोछा"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "ऑटो-एम्प्टी क्षेत्र"
-      },
-      "camera_light_brightness": {
-        "name": "कैमरा लाइट चमक"
       },
       "drying_time": {
         "name": "सुखाने का समय"

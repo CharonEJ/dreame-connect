@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "Зональна розстановка"
         }
       },
-      "stream_status": {
-        "name": "Статус трансляції",
-        "state": {
-          "unknown": "Невідомо",
-          "idle": "Бездіяльність",
-          "video": "Відео",
-          "audio": "Аудіо",
-          "recording": "Запис"
-        }
-      },
       "tank_filter_left": {
         "name": "Фільтр бака"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "Автоматичне доливання води"
       },
-      "camera_light_brightness_auto": {
-        "name": "Автояскравість підсвічування камери"
-      },
       "carpet_avoidance": {
         "name": "Уникати килимів"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "Уникнення плям"
-      },
-      "streaming_voice_prompt": {
-        "name": "Голосові підказки streaming"
       },
       "tight_mopping": {
         "name": "Щільне вологе прибирання"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "Площа для автовивантаження"
-      },
-      "camera_light_brightness": {
-        "name": "Яскравість підсвічування камери"
       },
       "drying_time": {
         "name": "Час сушіння"

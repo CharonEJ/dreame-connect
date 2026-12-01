@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "Ordenació per zones"
         }
       },
-      "stream_status": {
-        "name": "Estat de la transmissió",
-        "state": {
-          "unknown": "Desconeguda",
-          "idle": "Inactiu",
-          "video": "Vídeo",
-          "audio": "Àudio",
-          "recording": "Enregistrant"
-        }
-      },
       "tank_filter_left": {
         "name": "Filtre del dipòsit"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "Recàrrega automàtica d'aigua"
       },
-      "camera_light_brightness_auto": {
-        "name": "Brillantor automàtica del llum de la càmera"
-      },
       "carpet_avoidance": {
         "name": "Evitar catifes"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "Evitació de taques"
-      },
-      "streaming_voice_prompt": {
-        "name": "Avís de veu en streaming"
       },
       "tight_mopping": {
         "name": "Fregat dens"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "Àrea de buidat automàtic"
-      },
-      "camera_light_brightness": {
-        "name": "Brillantor del llum de la càmera"
       },
       "drying_time": {
         "name": "Temps de secat"

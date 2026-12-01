@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "סידור לפי אזורים"
         }
       },
-      "stream_status": {
-        "name": "סטטוס הזרמה",
-        "state": {
-          "unknown": "לא ידוע",
-          "idle": "בהמתנה",
-          "video": "וידאו",
-          "audio": "שמע",
-          "recording": "הקלטה"
-        }
-      },
       "tank_filter_left": {
         "name": "מסנן מיכל"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "מילוי מים אוטומטי"
       },
-      "camera_light_brightness_auto": {
-        "name": "בהירות תאורת מצלמה אוטומטית"
-      },
       "carpet_avoidance": {
         "name": "הימנעות משטיח"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "התחמקות מכתמים"
-      },
-      "streaming_voice_prompt": {
-        "name": "הנחיות קוליות מוזרמות"
       },
       "tight_mopping": {
         "name": "שטיפה צפופה"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "אזור ריקון אוטומטי"
-      },
-      "camera_light_brightness": {
-        "name": "בהירות תאורת מצלמה"
       },
       "drying_time": {
         "name": "זמן ייבוש"

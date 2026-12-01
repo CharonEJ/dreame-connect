@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "Zonindelad ordning"
         }
       },
-      "stream_status": {
-        "name": "Strömningsstatus",
-        "state": {
-          "unknown": "Okänd",
-          "idle": "Vilar",
-          "video": "Bild",
-          "audio": "Ljud",
-          "recording": "Spelar in"
-        }
-      },
       "tank_filter_left": {
         "name": "Tankfilter"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "Automatisk vattenpåfyllning"
       },
-      "camera_light_brightness_auto": {
-        "name": "Automatisk ljusstyrka för kameralampa"
-      },
       "carpet_avoidance": {
         "name": "Undvik mattor"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "Fläckundvikande"
-      },
-      "streaming_voice_prompt": {
-        "name": "Streaming röstmeddelande"
       },
       "tight_mopping": {
         "name": "Tät moppning"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "Automatiskt tömningsområde"
-      },
-      "camera_light_brightness": {
-        "name": "Ljusstyrka för kameralampa"
       },
       "drying_time": {
         "name": "Torktid"

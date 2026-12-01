@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "Zoned arrangement"
         }
       },
-      "stream_status": {
-        "name": "Stream Status",
-        "state": {
-          "unknown": "Unknown",
-          "idle": "Idle",
-          "video": "Video",
-          "audio": "Audio",
-          "recording": "Recording"
-        }
-      },
       "tank_filter_left": {
         "name": "Tank Filter"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "Auto Water Refilling"
       },
-      "camera_light_brightness_auto": {
-        "name": "Camera Light Brightness Auto"
-      },
       "carpet_avoidance": {
         "name": "Carpet Avoidance"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "Stain Avoidance"
-      },
-      "streaming_voice_prompt": {
-        "name": "Streaming Voice Prompt"
       },
       "tight_mopping": {
         "name": "Tight Mopping"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "Auto-Empty Area"
-      },
-      "camera_light_brightness": {
-        "name": "Camera Light Brightness"
       },
       "drying_time": {
         "name": "Drying Time"

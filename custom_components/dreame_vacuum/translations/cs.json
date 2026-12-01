@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "Zónové uspořádání"
         }
       },
-      "stream_status": {
-        "name": "Stav streamování",
-        "state": {
-          "unknown": "Neznámý",
-          "idle": "Nečinný",
-          "video": "Videozáznam",
-          "audio": "Zvukový záznam",
-          "recording": "Nahrávání"
-        }
-      },
       "tank_filter_left": {
         "name": "Filtr nádrže"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "Automatické doplňování vody"
       },
-      "camera_light_brightness_auto": {
-        "name": "Automatický jas osvětlení kamery"
-      },
       "carpet_avoidance": {
         "name": "Vyhýbání se kobercům"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "Vyhýbání se skvrnám"
-      },
-      "streaming_voice_prompt": {
-        "name": "Streamování hlasové výzvy"
       },
       "tight_mopping": {
         "name": "Husté vytírání"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "Oblast pro auto-vyprazdňování"
-      },
-      "camera_light_brightness": {
-        "name": "Jas osvětlení kamery"
       },
       "drying_time": {
         "name": "Čas sušení"

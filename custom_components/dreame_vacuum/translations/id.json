@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "Penataan zona"
         }
       },
-      "stream_status": {
-        "name": "Status Aliran",
-        "state": {
-          "unknown": "Tidak diketahui",
-          "idle": "Diam",
-          "video": "Rekaman video",
-          "audio": "Rekaman suara",
-          "recording": "Merekam"
-        }
-      },
       "tank_filter_left": {
         "name": "Filter Tangki"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "Pengisian air otomatis"
       },
-      "camera_light_brightness_auto": {
-        "name": "Kecerahan lampu kamera otomatis"
-      },
       "carpet_avoidance": {
         "name": "Penghindaran Karpet"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "Menghindari noda"
-      },
-      "streaming_voice_prompt": {
-        "name": "Perintah Suara Streaming"
       },
       "tight_mopping": {
         "name": "Pengepelan rapat"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "Area Pengosongan"
-      },
-      "camera_light_brightness": {
-        "name": "Kecerahan lampu kamera"
       },
       "drying_time": {
         "name": "Waktu Pengeringan"

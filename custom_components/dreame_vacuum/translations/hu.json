@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "Zónás elrendezés"
         }
       },
-      "stream_status": {
-        "name": "Stream állapota",
-        "state": {
-          "unknown": "Ismeretlen",
-          "idle": "Tétlen",
-          "video": "Videó",
-          "audio": "Audió",
-          "recording": "Felvétel"
-        }
-      },
       "tank_filter_left": {
         "name": "Tartály szűrő"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "Automatikus vízújratöltés"
       },
-      "camera_light_brightness_auto": {
-        "name": "Kameravilágítás automatikus fényereje"
-      },
       "carpet_avoidance": {
         "name": "Szőnyeg elkerülése"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "Foltkerülés"
-      },
-      "streaming_voice_prompt": {
-        "name": "Streaming hangüzenet"
       },
       "tight_mopping": {
         "name": "Sűrű felmosás"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "Automatikus ürítési terület"
-      },
-      "camera_light_brightness": {
-        "name": "Kameravilágítás fényereje"
       },
       "drying_time": {
         "name": "Szárítási idő"

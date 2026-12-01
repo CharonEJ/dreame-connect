@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "Vyöhykejärjestely"
         }
       },
-      "stream_status": {
-        "name": "Striimin tila",
-        "state": {
-          "unknown": "Tuntematon",
-          "idle": "Tyhjäkäynti",
-          "video": "Video",
-          "audio": "Audio",
-          "recording": "Tallennus"
-        }
-      },
       "tank_filter_left": {
         "name": "Säiliön Suodatin"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "Automaattinen veden täyttö"
       },
-      "camera_light_brightness_auto": {
-        "name": "Kameravalon automaattinen kirkkaus"
-      },
       "carpet_avoidance": {
         "name": "Maton välttäminen"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "Tahrojen väistö"
-      },
-      "streaming_voice_prompt": {
-        "name": "Striimauksen puhekehote"
       },
       "tight_mopping": {
         "name": "Tiheä moppaus"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "Automaattinen tyhjennysalue"
-      },
-      "camera_light_brightness": {
-        "name": "Kameravalon kirkkaus"
       },
       "drying_time": {
         "name": "Kuivausaika"

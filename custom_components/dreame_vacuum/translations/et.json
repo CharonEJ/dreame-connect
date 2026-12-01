@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "Tsooniline järjestamine"
         }
       },
-      "stream_status": {
-        "name": "Ülekande staatus",
-        "state": {
-          "unknown": "Tundmatu",
-          "idle": "Ootel",
-          "video": "Videosalvestis",
-          "audio": "Helisalvestis",
-          "recording": "Salvestamine"
-        }
-      },
       "tank_filter_left": {
         "name": "Paagi filter"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "Automaatne vee lisamine"
       },
-      "camera_light_brightness_auto": {
-        "name": "Kaameravalguse automaatne heledus"
-      },
       "carpet_avoidance": {
         "name": "Vaiba vältimine"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "Plekkide vältimine"
-      },
-      "streaming_voice_prompt": {
-        "name": "Streaming häljaviisang"
       },
       "tight_mopping": {
         "name": "Tihe moppimine"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "Automaatse tühjenduse ala"
-      },
-      "camera_light_brightness": {
-        "name": "Kaameravalguse heledus"
       },
       "drying_time": {
         "name": "Kuivatamisaeg"

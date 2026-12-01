@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "Områdeopdelt arrangering"
         }
       },
-      "stream_status": {
-        "name": "Streamstatus",
-        "state": {
-          "unknown": "Ukendt",
-          "idle": "Inaktiv",
-          "video": "Video",
-          "audio": "Lyd",
-          "recording": "Optager"
-        }
-      },
       "tank_filter_left": {
         "name": "Tankfilter"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "Automatisk vandpåfyldning"
       },
-      "camera_light_brightness_auto": {
-        "name": "Automatisk lysstyrke for kameralys"
-      },
       "carpet_avoidance": {
         "name": "Tæppeundgåelse"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "Pletundgåelse"
-      },
-      "streaming_voice_prompt": {
-        "name": "Streaming stemmemeddelelse"
       },
       "tight_mopping": {
         "name": "Tæt mopping"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "Område for automatisk tømning"
-      },
-      "camera_light_brightness": {
-        "name": "Lysstyrke for kameralys"
       },
       "drying_time": {
         "name": "Tørretid"

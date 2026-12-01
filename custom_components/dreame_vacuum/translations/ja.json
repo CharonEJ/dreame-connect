@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "ゾーン整理"
         }
       },
-      "stream_status": {
-        "name": "ストリームステータス",
-        "state": {
-          "unknown": "不明",
-          "idle": "待機中",
-          "video": "ビデオ",
-          "audio": "オーディオ",
-          "recording": "録画中"
-        }
-      },
       "tank_filter_left": {
         "name": "タンクフィルター"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "自動給水"
       },
-      "camera_light_brightness_auto": {
-        "name": "カメラライト自動調光"
-      },
       "carpet_avoidance": {
         "name": "カーペット回避"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "頑固な汚れ回避"
-      },
-      "streaming_voice_prompt": {
-        "name": "ストリーミング音声プロンプト"
       },
       "tight_mopping": {
         "name": "高密度モップ掛け"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "自動ゴミ収集エリア"
-      },
-      "camera_light_brightness": {
-        "name": "カメラライトの明るさ"
       },
       "drying_time": {
         "name": "乾燥時間"

@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "Bölgesel düzenleme"
         }
       },
-      "stream_status": {
-        "name": "Yayın Durumu",
-        "state": {
-          "unknown": "Bilinmiyor",
-          "idle": "Boşta",
-          "video": "Görüntü",
-          "audio": "Ses",
-          "recording": "Kayıt"
-        }
-      },
       "tank_filter_left": {
         "name": "Tank Filtresi"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "Otomatik Su Doldurma"
       },
-      "camera_light_brightness_auto": {
-        "name": "Otomatik Kamera Işığı Parlaklığı"
-      },
       "carpet_avoidance": {
         "name": "Halıdan Kaçınma"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "Leke Kaçınma"
-      },
-      "streaming_voice_prompt": {
-        "name": "Yayın Sesli Komutu"
       },
       "tight_mopping": {
         "name": "Sıkı Paspaslama"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "Otomatik Boşaltma Alanı"
-      },
-      "camera_light_brightness": {
-        "name": "Kamera Işığı Parlaklığı"
       },
       "drying_time": {
         "name": "Kurutma Süresi"

@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "Τακτοποίηση ζώνης"
         }
       },
-      "stream_status": {
-        "name": "Κατάσταση ροής",
-        "state": {
-          "unknown": "Άγνωστο",
-          "idle": "Αδρανής",
-          "video": "Αδρανές",
-          "audio": "Ήχος",
-          "recording": "Εγγραφή"
-        }
-      },
       "tank_filter_left": {
         "name": "Φίλτρο δεξαμενής"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "Αυτόματη αναπλήρωση νερού"
       },
-      "camera_light_brightness_auto": {
-        "name": "Αυτόματη φωτεινότητα φωτισμού κάμερας"
-      },
       "carpet_avoidance": {
         "name": "Αποφυγή χαλιών"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "Αποφυγή λεκέδων"
-      },
-      "streaming_voice_prompt": {
-        "name": "Φωνητική ειδοποίηση ροής"
       },
       "tight_mopping": {
         "name": "Πυκνό σφουγγάρισμα"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "Περιοχή αυτόματου αδειάσματος"
-      },
-      "camera_light_brightness": {
-        "name": "Φωτεινότητα φωτισμού κάμερας"
       },
       "drying_time": {
         "name": "Χρόνος στεγνώματος"

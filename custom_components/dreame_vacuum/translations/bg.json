@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "Зонално подреждане"
         }
       },
-      "stream_status": {
-        "name": "Статус на потока",
-        "state": {
-          "unknown": "Неизвестен",
-          "idle": "В покой",
-          "video": "Видео",
-          "audio": "Аудио",
-          "recording": "Записване"
-        }
-      },
       "tank_filter_left": {
         "name": "Филтър на резервоара"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "Автоматично доливане на вода"
       },
-      "camera_light_brightness_auto": {
-        "name": "Автоматична яркост на светлината на камерата"
-      },
       "carpet_avoidance": {
         "name": "Избягване на килими"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "Избягване на петна"
-      },
-      "streaming_voice_prompt": {
-        "name": "Гласова подкана при стрийминг"
       },
       "tight_mopping": {
         "name": "Плътно почистване с моп"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "Площ за авто-изпразване"
-      },
-      "camera_light_brightness": {
-        "name": "Яркост на светлината на камерата"
       },
       "drying_time": {
         "name": "Време за сушене"

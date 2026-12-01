@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "Rangement par zone"
         }
       },
-      "stream_status": {
-        "name": "Statut du flux",
-        "state": {
-          "unknown": "Inconnu",
-          "idle": "Inactif",
-          "video": "Vidéo",
-          "audio": "l'audio",
-          "recording": "Enregistrement"
-        }
-      },
       "tank_filter_left": {
         "name": "Filtre réservoir"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "Remplissage automatique de l'eau"
       },
-      "camera_light_brightness_auto": {
-        "name": "Luminosité auto de la lumière de la caméra"
-      },
       "carpet_avoidance": {
         "name": "Évitement des tapis"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "Évitement des taches"
-      },
-      "streaming_voice_prompt": {
-        "name": "Invite vocale en continu"
       },
       "tight_mopping": {
         "name": "Lavage dense"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "Zone de vidage automatique"
-      },
-      "camera_light_brightness": {
-        "name": "Luminosité de la lumière de la caméra"
       },
       "drying_time": {
         "name": "Temps de séchage"

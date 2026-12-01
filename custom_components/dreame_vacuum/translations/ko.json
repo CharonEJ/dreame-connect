@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "영역 배치"
         }
       },
-      "stream_status": {
-        "name": "스트림 상태",
-        "state": {
-          "unknown": "알 수 없음",
-          "idle": "대기 중",
-          "video": "영상 통화 진행 중",
-          "audio": "음성 통화 진행 중",
-          "recording": "영상 녹화 중"
-        }
-      },
       "tank_filter_left": {
         "name": "탱크 필터"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "자동 급수"
       },
-      "camera_light_brightness_auto": {
-        "name": "카메라 조명 자동 밝기"
-      },
       "carpet_avoidance": {
         "name": "카펫 회피"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "오염 회피"
-      },
-      "streaming_voice_prompt": {
-        "name": "스트리밍 음성 안내"
       },
       "tight_mopping": {
         "name": "정밀 물걸레질"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "자동 비움 구역"
-      },
-      "camera_light_brightness": {
-        "name": "카메라 조명 밝기"
       },
       "drying_time": {
         "name": "건조 시간"

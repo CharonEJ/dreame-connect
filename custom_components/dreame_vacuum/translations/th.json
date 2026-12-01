@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "จัดระเบียบตามโซน"
         }
       },
-      "stream_status": {
-        "name": "สถานะสตรีม",
-        "state": {
-          "unknown": "ไม่ทราบ",
-          "idle": "ว่าง",
-          "video": "วิดีโอ",
-          "audio": "เสียง",
-          "recording": "กำลังบันทึก"
-        }
-      },
       "tank_filter_left": {
         "name": "แผ่นกรองถังน้ำ"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "เติมน้ำอัตโนมัติ"
       },
-      "camera_light_brightness_auto": {
-        "name": "ความสว่างไฟกล้องอัตโนมัติ"
-      },
       "carpet_avoidance": {
         "name": "หลีกเลี่ยงพรม"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "การหลบหลีกคราบสกปรก"
-      },
-      "streaming_voice_prompt": {
-        "name": "เสียงเตือนแบบสตรีม"
       },
       "tight_mopping": {
         "name": "ถูแบบละเอียด"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "พื้นที่ทิ้งฝุ่นอัตโนมัติ"
-      },
-      "camera_light_brightness": {
-        "name": "ความสว่างไฟกล้อง"
       },
       "drying_time": {
         "name": "เวลาเป่าแห้ง"

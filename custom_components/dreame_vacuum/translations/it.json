@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "Sistemazione a zone"
         }
       },
-      "stream_status": {
-        "name": "Stato streaming",
-        "state": {
-          "unknown": "Sconosciuto",
-          "idle": "In attesa",
-          "video": "Streaming video",
-          "audio": "Streaming audio",
-          "recording": "Registrazione in corso"
-        }
-      },
       "tank_filter_left": {
         "name": "Filtro serbatoio"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "Rabbocco automatico acqua"
       },
-      "camera_light_brightness_auto": {
-        "name": "Luminosità automatica luce fotocamera"
-      },
       "carpet_avoidance": {
         "name": "Evitamento tappeti"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "Evitamento macchie"
-      },
-      "streaming_voice_prompt": {
-        "name": "Messaggio vocale streaming"
       },
       "tight_mopping": {
         "name": "Lavaggio approfondito"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "Area svuotamento automatico"
-      },
-      "camera_light_brightness": {
-        "name": "Luminosità luce fotocamera"
       },
       "drying_time": {
         "name": "Tempo di asciugatura"

@@ -1532,16 +1532,6 @@
           "zoned_arrangement": "ترتيب المناطق"
         }
       },
-      "stream_status": {
-        "name": "حالة البث المشفر",
-        "state": {
-          "unknown": "غير معروف",
-          "idle": "قيد الانتظار",
-          "video": "فيديو",
-          "audio": "صوت",
-          "recording": "تسجيل"
-        }
-      },
       "tank_filter_left": {
         "name": "فلتر الخزان"
       },
@@ -1766,9 +1756,6 @@
       "auto_water_refilling": {
         "name": "إعادة تعبئة المياه تلقائياً"
       },
-      "camera_light_brightness_auto": {
-        "name": "سطوع ضوء الكاميرا تلقائياً"
-      },
       "carpet_avoidance": {
         "name": "تجنب السجاد"
       },
@@ -1936,9 +1923,6 @@
       },
       "stain_avoidance": {
         "name": "تجنب البقع"
-      },
-      "streaming_voice_prompt": {
-        "name": "توجيهات صوتية مستمرة"
       },
       "tight_mopping": {
         "name": "مسح كثيف"
@@ -2117,9 +2101,6 @@
     "number": {
       "auto_empty_area": {
         "name": "منطقة التفريغ التلقائي"
-      },
-      "camera_light_brightness": {
-        "name": "سطوع ضوء الكاميرا"
       },
       "drying_time": {
         "name": "مدة التجفيف"
