@@ -12,7 +12,6 @@ from datetime import datetime, timedelta
 from functools import partial
 from aiohttp import web
 
-from homeassistant.components.http import HomeAssistantView
 from homeassistant.components.camera import (
     Camera,
     CameraEntityDescription,
@@ -275,39 +274,6 @@ class CameraWifiView(CameraView):
         raise web.HTTPNotFound()
 
 
-class CameraResourcesView(HomeAssistantView):
-    """Camera view to serve the map data resources."""
-
-    url = "/api/camera_resources_proxy/{entity_id}"
-    name = "api:camera:resources"
-
-    requires_auth = False
-
-    def __init__(self, component) -> None:
-        """Initialize camera view."""
-        self.component = component
-
-    async def get(self, request: web.Request, entity_id: str) -> web.StreamResponse:
-        """Serve resources data."""
-        if (camera := self.component.get_entity(entity_id)) is None or camera.map_index != 0 or not camera.device:
-            raise web.HTTPNotFound
-
-        icon_set = request.query.get("icon_set")
-        resources = await camera.hass.async_add_executor_job(camera.resources, icon_set)
-        response = web.Response(
-            body=gzip.compress(
-                bytes(
-                    resources,
-                    "utf-8",
-                )
-            ),
-            content_type=JSON_CONTENT_TYPE,
-        )
-        response.headers["Content-Encoding"] = "gzip"
-        response.headers["Cache-Control"] = "public, max-age=7776000, immutable"
-        return response
-
-
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: ConfigEntry,
@@ -356,7 +322,6 @@ async def async_setup_entry(
         hass.http.register_view(CameraHistoryView(camera))
         hass.http.register_view(CameraRecoveryView(camera))
         hass.http.register_view(CameraWifiView(camera))
-        hass.http.register_view(CameraResourcesView(camera))
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -907,17 +872,6 @@ class DreameVacuumCameraEntity(DreameVacuumEntity, Camera):
                                 None,
                                 None,
                             )
-
-    def resources(self, icon_set=None) -> str:
-        return (
-            DreameVacuumMapRenderer.get_resources(
-                self.device.capability,
-                self._icon_set if icon_set is None or not str(icon_set).isdecimal() else int(icon_set),
-                True,
-            )
-            if self.device
-            else "{}"
-        )
 
     def _render_map(self, map_data, robot_status, station_status) -> bytes:
         return self._renderer.render_map(self.device.get_map_for_render(map_data), robot_status, station_status)

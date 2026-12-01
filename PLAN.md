@@ -44,6 +44,8 @@ Regel: ein Commit pro Schritt, erledigte Schritte hier abhaken.
   - Abruf: `dreame/map.py:1226` `get_obstacle_image` lädt das Foto erst bei Anfrage, entweder vom Gerät über die Dreame-Cloud-Datei-Bridge (`get_device_file`) oder aus dem Cloud-Speicher (`_get_file_url` → `get_file`), und entschlüsselt es mit AES. Aufrufer: `dreame/device.py:5981` `obstacle_image`, `:5988` `obstacle_history_image`.
   - Anzeige: `camera.py:176` `CameraObstacleView` (`/api/camera_map_obstacle_proxy/...`) und `camera.py:210` `CameraObstacleHistoryView`, beide mit HA-Authentifizierung über Kamera-Token. `camera.py:858/875/1074` rendern das Foto (Rahmen/Zuschnitt, `dreame/map.py:8909`). `camera.py:1320-1339` schreibt die Foto-URLs ins Attribut `obstacle_picture`.
   - Geräte-Schalter: `switch.py:263` (`AI_OBSTACLE_IMAGE_UPLOAD`, Upload der Fotos in die App/Cloud) und `switch.py:268` (`AI_OBSTACLE_PICTURE`). Damit lässt sich das Fotografieren am Gerät abschalten.
+- [x] 12a. Entscheidung: `CameraResourcesView` (`/api/camera_resources_proxy/{entity_id}`, `requires_auth = False`, lieferte das Icon- und Ressourcen-Set der Karte ohne Anmeldung) samt `camera.resources()` entfernt. Nur die Karte hat ihn genutzt.
+- [ ] 12b. Entscheidung: Kartentexte `entity_component.frontend_action/config/message` entfernen, `frontend_title` behalten (wird von Python genutzt).
 
 ## Phase D – Abhängigkeiten und Manifest
 - [ ] 13. Prüfen, welche Requirements noch gebraucht werden (numpy, pycryptodome, python-miio, mini-racer, paho-mqtt), gegen `package_constraints.txt` der aktuellen HA-Version abgleichen, exakt pinnen, wo zulässig, Unnötiges entfernen.
