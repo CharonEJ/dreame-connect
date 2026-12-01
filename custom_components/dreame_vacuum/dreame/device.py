@@ -5910,20 +5910,6 @@ class DreameVacuumDevice:
         mapping = self.property_mapping[DreameVacuumProperty.VOICE_CHANGE]
         return self._protocol.set_property(mapping["siid"], mapping["piid"], payload, 3)
 
-    def obstacle_image(self, index):
-        if self.capability.map and self.status.current_map:
-            map_data = self.status.current_map
-            if map_data:
-                return self._map_manager.get_obstacle_image(map_data, index)
-        return (None, None)
-
-    def obstacle_history_image(self, index, history_index, cruising=False):
-        if self.capability.map:
-            map_data = self.history_map(history_index, cruising)
-            if map_data:
-                return self._map_manager.get_obstacle_image(map_data, index)
-        return (None, None)
-
     def history_map(self, index, cruising=False):
         if self.capability.map and index and str(index).isnumeric():
             item = None

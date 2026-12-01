@@ -18,7 +18,6 @@ from homeassistant.components.camera import (
     CameraEntityDescription,
     CameraView,
     ENTITY_ID_FORMAT,
-    DEFAULT_CONTENT_TYPE,
     TOKEN_CHANGE_INTERVAL,
 )
 from homeassistant.config_entries import ConfigEntry
@@ -50,7 +49,6 @@ from .dreame import (
     ATTR_SELECTED,
     ATTR_CLEANING_HISTORY_PICTURE,
     ATTR_CRUISING_HISTORY_PICTURE,
-    ATTR_OBSTACLE_PICTURE,
     ATTR_RECOVERY_MAP_PICTURE,
     ATTR_RECOVERY_MAP_FILE,
     ATTR_WIFI_MAP_PICTURE,
@@ -78,7 +76,6 @@ PNG_CONTENT_TYPE: Final = "image/png"
 
 MAP_IMAGE_URL: Final = "/api/camera_proxy/{0}?token={1}&v={2}"
 HISTORY_MAP_IMAGE_URL: Final = "/api/camera_history_map_proxy/{0}?token={1}&index={2}&v={3}"
-OBSTACLE_IMAGE_URL: Final = "/api/camera_map_obstacle_proxy/{0}?token={1}&index={2}&v={3}"
 RECOVERY_MAP_IMAGE_URL: Final = "/api/camera_recovery_map_proxy/{0}?token={1}&index={2}&v={3}"
 WIFI_MAP_IMAGE_URL: Final = "/api/camera_wifi_map_proxy/{0}?token={1}&v={2}"
 
@@ -170,77 +167,6 @@ class CameraDataView(CameraView):
                 response.headers["Content-Encoding"] = "gzip"
                 response.headers["Cache-Control"] = "public, max-age=7776000, immutable"
             return response
-        raise web.HTTPNotFound()
-
-
-class CameraObstacleView(CameraView):
-    """Camera view to serve the map data obstacle image."""
-
-    url = "/api/camera_map_obstacle_proxy/{entity_id}"
-    name = "api:camera:map_obstacle"
-
-    async def handle(self, request: web.Request, camera: Camera) -> web.Response:
-        """Serve camera obstacle image."""
-        if camera.map_index == 0:
-            crop = request.query.get("crop")
-            box = request.query.get("box")
-            color = request.query.get("color")
-            file = request.query.get("file")
-            file = file and (file == True or file == "true" or file == "1")
-            result, object_name = await camera.obstacle_image(
-                request.query.get("index", 1),
-                not box or (box and (box == True or box == "true" or box == "1")),
-                not crop or (crop and (crop == True or crop == "true" or crop == "1")),
-                color,
-            )
-            if result:
-                response = web.Response(
-                    body=result,
-                    content_type=DEFAULT_CONTENT_TYPE,
-                )
-                if file:
-                    response.headers["Content-Disposition"] = (
-                        f'attachment; filename={object_name.replace(".jpg","").replace(".jpeg","")}.jpg'
-                    )
-                return response
-
-        raise web.HTTPNotFound()
-
-
-class CameraObstacleHistoryView(CameraView):
-    """Camera view to serve the map history data obstacle image."""
-
-    url = "/api/camera_map_obstacle_history_proxy/{entity_id}"
-    name = "api:camera:map_obstacle_history"
-
-    async def handle(self, request: web.Request, camera: Camera) -> web.Response:
-        """Serve camera obstacle image."""
-        if camera.map_index == 0:
-            crop = request.query.get("crop")
-            box = request.query.get("box")
-            color = request.query.get("color")
-            file = request.query.get("file")
-            file = file and (file == True or file == "true" or file == "1")
-            cruising = request.query.get("cruising")
-            result, object_name = await camera.obstacle_history_image(
-                request.query.get("index", 1),
-                request.query.get("history_index", 1),
-                cruising and (cruising == True or cruising == "true" or cruising == "1"),
-                not box or (box and (box == True or box == "true" or box == "1")),
-                not crop or (crop and (crop == True or crop == "true" or crop == "1")),
-                color,
-            )
-            if result:
-                response = web.Response(
-                    body=result,
-                    content_type=DEFAULT_CONTENT_TYPE,
-                )
-                if file:
-                    response.headers["Content-Disposition"] = (
-                        f'attachment; filename={object_name.replace(".jpg","").replace(".jpeg","")}.jpg'
-                    )
-                return response
-
         raise web.HTTPNotFound()
 
 
@@ -427,8 +353,6 @@ async def async_setup_entry(
 
         camera = hass.data["camera"]
         hass.http.register_view(CameraDataView(camera))
-        hass.http.register_view(CameraObstacleView(camera))
-        hass.http.register_view(CameraObstacleHistoryView(camera))
         hass.http.register_view(CameraHistoryView(camera))
         hass.http.register_view(CameraRecoveryView(camera))
         hass.http.register_view(CameraWifiView(camera))
@@ -855,43 +779,6 @@ class DreameVacuumCameraEntity(DreameVacuumEntity, Camera):
             self._last_updated = -1
             self._last_rendered = -1
 
-    async def obstacle_image(self, index, box=False, crop=False, color=None):
-        if self.map_index == 0:
-            response, obstacle = await self._try_call(self.device.obstacle_image, index)
-            if response and obstacle:
-                return (
-                    await self._get_proxy_obstacle_image(
-                        response,
-                        obstacle,
-                        box,
-                        crop,
-                        DreameVacuumMapRenderer.color_to_tuple(color) if color else None,
-                        "obstacle",
-                    ),
-                    obstacle.object_name,
-                )
-        return (None, None)
-
-    async def obstacle_history_image(self, index, history_index, cruising, box=False, crop=False, color=None):
-        if self.map_index == 0:
-            response, obstacle = await self._try_call(
-                self.device.obstacle_history_image, index, history_index, cruising
-            )
-            if response and obstacle:
-                return (
-                    await self._get_proxy_obstacle_image(
-                        response,
-                        obstacle,
-                        box,
-                        crop,
-                        DreameVacuumMapRenderer.color_to_tuple(color) if color else None,
-                        "obstacle_history",
-                        1,
-                    ),
-                    obstacle.object_name,
-                )
-        return (None, None)
-
     async def history_map_image(self, index, info_text, cruising, data, cleaning_map, wifi_map, include_resources):
         if self.map_index == 0:
             map_data = await self._try_call(self.device.history_map, index, cruising)
@@ -1065,30 +952,6 @@ class DreameVacuumCameraEntity(DreameVacuumEntity, Camera):
             if item_key in self._proxy_images[cache_key]:
                 return self._proxy_images[cache_key][item_key]
             image = await self.hass.async_add_executor_job(self._proxy_renderer.render_map, map_data, 0, 0, info_text)
-        if image:
-            while len(self._proxy_images[cache_key]) >= max_item:
-                del self._proxy_images[cache_key][next(iter(self._proxy_images[cache_key]))]
-            self._proxy_images[cache_key][item_key] = image
-            return image
-
-    async def _get_proxy_obstacle_image(self, data, obstacle, box, crop, color, cache_key, max_item=3):
-        item_key = f"b{int(box)}_c{int(crop)}_l{color}_d{obstacle.id}"
-        if cache_key not in self._proxy_images:
-            self._proxy_images[cache_key] = {}
-        if item_key in self._proxy_images[cache_key]:
-            return self._proxy_images[cache_key][item_key]
-        async with self._render_lock:
-            if item_key in self._proxy_images[cache_key]:
-                return self._proxy_images[cache_key][item_key]
-            image = await self.hass.async_add_executor_job(
-                self._renderer.render_obstacle_image,
-                data,
-                obstacle,
-                self.device.capability.obstacle_image_crop,
-                box,
-                crop,
-                color,
-            )
         if image:
             while len(self._proxy_images[cache_key]) >= max_item:
                 del self._proxy_images[cache_key][next(iter(self._proxy_images[cache_key]))]
@@ -1297,46 +1160,6 @@ class DreameVacuumCameraEntity(DreameVacuumEntity, Camera):
                         )
                         index = index + 1
                     attributes[ATTR_CRUISING_HISTORY_PICTURE] = cruising_history
-
-                if map_data and map_data.obstacles:
-                    obstacles = {}
-                    total = len(map_data.obstacles)
-                    if total:
-                        index = total
-                        for k in reversed(map_data.obstacles):
-                            obstacle = map_data.obstacles[k]
-                            if (
-                                (obstacle.type.value == 158 and self.device.status.ai_pet_detection == 0)
-                                or (
-                                    self.device.capability.fluid_detection
-                                    and (
-                                        obstacle.type.value == 139
-                                        or obstacle.type.value == 206
-                                        or obstacle.type.value == 202
-                                        or obstacle.type.value == 169
-                                    )
-                                    and not self.device.status.ai_fluid_detection
-                                )
-                                or (obstacle.picture_status is not None and obstacle.picture_status.value != 2)
-                            ):
-                                index = index - 1
-                                continue
-
-                            key = f"{index}: {self._localize_obstacle_type(obstacle.type)}"
-                            if obstacle.possibility:
-                                key = f"{key} %{obstacle.possibility}"
-                            if obstacle.segment:
-                                room_segment = (
-                                    map_data.segments.get(obstacle.segment_id) if map_data.segments else None
-                                )
-                                key = f"{key} ({self._localize_segment_name(room_segment, obstacle.segment_id)})"
-                            if obstacle.ignore_status and int(obstacle.ignore_status) > 0:
-                                key = f"{key} ({obstacle.ignore_status.name.replace('_', ' ').title()})"
-
-                            obstacles[key] = OBSTACLE_IMAGE_URL.format(self.entity_id, token, k, obstacle.id)
-                            index = index - 1
-
-                    attributes[ATTR_OBSTACLE_PICTURE] = obstacles
 
             if not self.wifi_map and map_data:
                 if self.map_index == 0:
