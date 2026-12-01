@@ -13,9 +13,9 @@
   "issue_tracker": "https://github.com/Tasshack/dreame-vacuum/issues",
   "requirements": [
     "numpy",
-    "pycryptodome",
-    "python-miio",
-    "mini-racer",
+    "pycryptodome==4.7.0",
+    "python-miio==0.5.12",
+    "mini-racer==0.14.1",
     "paho-mqtt"
   ],
   "version": "v2.0.3"

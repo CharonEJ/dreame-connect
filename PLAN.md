@@ -49,7 +49,12 @@ Regel: ein Commit pro Schritt, erledigte Schritte hier abhaken.
   - 11 Begriffe, die `coordinator.raise_error` nur über diese Abschnitte übersetzen konnte (`backup_map`, `carpet`, `charge`, `ignore_obstacle`, `map_backup`, `map_recovery`, `pause`, `shortcuts`, `start`, `start_washing`, `stop`), wurden je Sprache nach `frontend_title` verschoben.
 
 ## Phase D – Abhängigkeiten und Manifest
-- [ ] 13. Prüfen, welche Requirements noch gebraucht werden (numpy, pycryptodome, python-miio, mini-racer, paho-mqtt), gegen `package_constraints.txt` der aktuellen HA-Version abgleichen, exakt pinnen, wo zulässig, Unnötiges entfernen.
+- [x] 13. Prüfen, welche Requirements noch gebraucht werden (numpy, pycryptodome, python-miio, mini-racer, paho-mqtt), gegen `package_constraints.txt` der aktuellen HA-Version abgleichen, exakt pinnen, wo zulässig, Unnötiges entfernen.
+  - Referenz: HA **2026.11.3** (neuestes stabiles Release am 01.12.2026, Python 3.14), `homeassistant/package_constraints.txt`.
+  - Unverändert gebraucht: numpy (Karten-Rendering), pycryptodome (Cloud-Protokoll), python-miio (lokales miIO-Protokoll), mini-racer (JS-Kartenoptimierer), paho-mqtt (Dreame-Cloud-Push). Entfernen ließ sich keins.
+  - `numpy` (HA: `==2.3.2`) und `paho-mqtt` (HA: `==2.1.0`) bleiben ungepinnt, damit HA die Version vorgibt.
+  - Gepinnt: `pycryptodome==4.7.0` (HA-Constraint `>=3.6.6`, API geprüft), `python-miio==0.5.12` (neueste Version, nicht in den Constraints), `mini-racer==0.14.1` (musllinux-Wheels für x86_64 und aarch64 unter cp3.14 vorhanden, kein manylinux-Wheel für 3.14).
+  - Von HA bereitgestellt, nicht im Manifest: cryptography, pyopenssl, certifi, Pillow, requests, aiohttp.
 - [ ] 14. `manifest.json`: `version` → `v2.0.3-ju.1`, `documentation`/`issue_tracker`/`codeowners` → eigenes Repo. `hacs.json` anpassen (Zip-Release beibehalten oder nicht, siehe Schritt 19).
 
 ## Phase E – Sicherheits-Review
