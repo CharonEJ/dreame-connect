@@ -21,7 +21,6 @@ from .types import (
     DreameVacuumMopWashLevel,
     DreameVacuumMopCleanFrequency,
     DreameVacuumMoppingType,
-    DreameVacuumStreamStatus,
     DreameVacuumVoiceAssistantLanguage,
     DreameVacuumMopPressure,
     DreameVacuumMopTemperature,
@@ -269,9 +268,6 @@ MOPPING_TYPE_DEEP: Final = "deep"
 MOPPING_TYPE_DAILY: Final = "daily"
 MOPPING_TYPE_ACCURATE: Final = "accurate"
 
-STREAM_STATUS_VIDEO: Final = "video"
-STREAM_STATUS_AUDIO: Final = "audio"
-STREAM_STATUS_RECORDING: Final = "recording"
 
 VOICE_ASSISTANT_LANGUAGE_DEFAULT: Final = "default"
 VOICE_ASSISTANT_LANGUAGE_ENGLISH: Final = "english"
@@ -1192,14 +1188,6 @@ MOPPING_TYPE_TO_NAME: Final = {
     DreameVacuumMoppingType.DEEP: MOPPING_TYPE_DEEP,
     DreameVacuumMoppingType.DAILY: MOPPING_TYPE_DAILY,
     DreameVacuumMoppingType.ACCURATE: MOPPING_TYPE_ACCURATE,
-}
-
-STREAM_STATUS_TO_NAME: Final = {
-    DreameVacuumStreamStatus.UNKNOWN: STATE_UNKNOWN,
-    DreameVacuumStreamStatus.IDLE: STATE_IDLE,
-    DreameVacuumStreamStatus.VIDEO: STREAM_STATUS_VIDEO,
-    DreameVacuumStreamStatus.AUDIO: STREAM_STATUS_AUDIO,
-    DreameVacuumStreamStatus.RECORDING: STREAM_STATUS_RECORDING,
 }
 
 VOICE_ASSISTANT_LANGUAGE_TO_NAME: Final = {

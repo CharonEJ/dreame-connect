@@ -894,14 +894,6 @@ class DreameVacuumScraperFrequency(IntEnum):
     DAILY = 2
 
 
-class DreameVacuumStreamStatus(IntEnum):
-    """Dreame Vacuum stream status"""
-
-    UNKNOWN = -1
-    IDLE = 0
-    VIDEO = 1
-    AUDIO = 2
-    RECORDING = 3
 
 
 class DreameVacuumLowWaterWarning(IntEnum):
@@ -1444,28 +1436,13 @@ class DreameVacuumProperty(IntEnum):
     PLATFORM_NETWORK = 346
     WIFI_INFO = 347
     DISABLE_PROJECTOR = 348
-    STREAM_STATUS = 349
-    STREAM_AUDIO = 350
-    STREAM_RECORD = 351
     TAKE_PHOTO = 352
-    STREAM_KEEP_ALIVE = 353
-    STREAM_FAULT = 354
-    CAMERA_LIGHT_BRIGHTNESS = 355
     CAMERA_LIGHT = 356
-    STREAM_VENDOR = 357
     STREAM_PROPERTY = 358
-    STREAM_CRUISE_POINT = 359
-    STREAM_TASK = 360
     STEAM_HUMAN_FOLLOW = 361
     OBSTACLE_VIDEO_STATUS = 362
     OBSTACLE_VIDEO_DATA = 363
-    STREAM_UPLOAD = 364
-    STREAM_CODE = 365
-    STREAM_SET_CODE = 366
-    STREAM_VERIFY_CODE = 367
-    STREAM_RESET_CODE = 368
     ACCESS_ENABLE_STATUS = 369
-    STREAM_SPACE = 370
 
 
 class DreameVacuumAutoSwitchProperty(str, Enum):
@@ -1500,7 +1477,6 @@ class DreameVacuumAutoSwitchProperty(str, Enum):
     MOPPING_UNDER_FURNITURES = "MopScalable2"
     # CLEAN_CARPETS_FIRST = "CarpetFirstClean"
     ULTRA_CLEAN_MODE = "SuperWash"
-    STREAMING_VOICE_PROMPT = "MonitorPromptLevel"
     MOP_EXTEND = "MopExtrSwitch"
     MOP_EXTEND_FREQUENCY = "ExtrFreq"
     SIDE_REACH = "SbrushExtrSwitch"
@@ -1585,10 +1561,6 @@ class DreameVacuumAction(IntEnum):
     RESET_TRACK_CLEANING = 38
     RESET_WASHBOARD_CLEANING = 39
     RESET_FILTER_CLEANING = 40
-    STREAM_VIDEO = 41
-    STREAM_AUDIO = 42
-    STREAM_PROPERTY = 43
-    STREAM_CODE = 44
     VIDEO_VENDOR = 45
 
 
@@ -1944,28 +1916,13 @@ DreameVacuumPropertyMapping = {
     DreameVacuumProperty.PLATFORM_NETWORK: {siid: 99, piid: 95},
     DreameVacuumProperty.WIFI_INFO: {siid: 99, piid: 98},
     DreameVacuumProperty.DISABLE_PROJECTOR: {siid: 99, piid: 100},
-    DreameVacuumProperty.STREAM_STATUS: {siid: 10001, piid: 1},
-    DreameVacuumProperty.STREAM_AUDIO: {siid: 10001, piid: 2},
-    DreameVacuumProperty.STREAM_RECORD: {siid: 10001, piid: 4},
     DreameVacuumProperty.TAKE_PHOTO: {siid: 10001, piid: 5},
-    DreameVacuumProperty.STREAM_KEEP_ALIVE: {siid: 10001, piid: 6},
-    DreameVacuumProperty.STREAM_FAULT: {siid: 10001, piid: 7},
-    DreameVacuumProperty.CAMERA_LIGHT_BRIGHTNESS: {siid: 10001, piid: 9},
     DreameVacuumProperty.CAMERA_LIGHT: {siid: 10001, piid: 10},
-    DreameVacuumProperty.STREAM_VENDOR: {siid: 10001, piid: 11},
     DreameVacuumProperty.STREAM_PROPERTY: {siid: 10001, piid: 99},
-    DreameVacuumProperty.STREAM_CRUISE_POINT: {siid: 10001, piid: 101},
-    DreameVacuumProperty.STREAM_TASK: {siid: 10001, piid: 103},
     DreameVacuumProperty.STEAM_HUMAN_FOLLOW: {siid: 10001, piid: 110},
     DreameVacuumProperty.OBSTACLE_VIDEO_STATUS: {siid: 10001, piid: 111},
     DreameVacuumProperty.OBSTACLE_VIDEO_DATA: {siid: 10001, piid: 112},
-    DreameVacuumProperty.STREAM_UPLOAD: {siid: 10001, piid: 1003},
-    DreameVacuumProperty.STREAM_CODE: {siid: 10001, piid: 1100},
-    DreameVacuumProperty.STREAM_SET_CODE: {siid: 10001, piid: 1101},
-    DreameVacuumProperty.STREAM_VERIFY_CODE: {siid: 10001, piid: 1102},
-    DreameVacuumProperty.STREAM_RESET_CODE: {siid: 10001, piid: 1103},
     DreameVacuumProperty.ACCESS_ENABLE_STATUS: {siid: 10001, piid: 1104},
-    DreameVacuumProperty.STREAM_SPACE: {siid: 10001, piid: 2003},
 }
 
 
@@ -2011,10 +1968,6 @@ DreameVacuumActionMapping = {
     DreameVacuumAction.RESET_TRACK_CLEANING: {siid: 36, aiid: 1},
     DreameVacuumAction.RESET_WASHBOARD_CLEANING: {siid: 37, aiid: 1},
     DreameVacuumAction.RESET_FILTER_CLEANING: {siid: 38, aiid: 1},
-    DreameVacuumAction.STREAM_VIDEO: {siid: 10001, aiid: 1},
-    DreameVacuumAction.STREAM_AUDIO: {siid: 10001, aiid: 2},
-    DreameVacuumAction.STREAM_PROPERTY: {siid: 10001, aiid: 3},
-    DreameVacuumAction.STREAM_CODE: {siid: 10001, aiid: 4},
     DreameVacuumAction.VIDEO_VENDOR: {siid: 10001, aiid: 7},
 }
 
@@ -2089,15 +2042,7 @@ PROPERTY_AVAILABILITY: Final = {
     DreameVacuumProperty.VOICE_ASSISTANT_LANGUAGE.name: lambda device: bool(
         device.get_property(DreameVacuumProperty.VOICE_ASSISTANT) == 1
     ),
-    DreameVacuumProperty.STREAM_STATUS.name: lambda device: bool(
-        device.get_property(DreameVacuumProperty.STREAM_STATUS) is not None
-    ),
     DreameVacuumProperty.LOW_WATER_WARNING.name: lambda device: not device.status.auto_water_refilling_enabled,
-    DreameVacuumProperty.CAMERA_LIGHT_BRIGHTNESS.name: lambda device: bool(
-        device.status.camera_light_brightness
-        and device.status.camera_light_brightness != 101
-        and device.status.stream_session is not None
-    ),
     DreameVacuumProperty.DRYING_TIME.name: lambda device: not device.status.smart_drying and device.status.auto_drying,
     DreameVacuumProperty.MOP_WASH_LEVEL.name: lambda device: device.status.self_clean,
     DreameVacuumProperty.TASK_TYPE.name: lambda device: device.status.task_type.value > 0,
@@ -2284,8 +2229,6 @@ PROPERTY_AVAILABILITY: Final = {
     and device.status.has_saved_map
     and device.status.current_segments
     and next(iter(device.status.current_segments.values())).order is not None,
-    "camera_light_brightness_auto": lambda device: device.status.camera_light_brightness
-    and device.status.stream_session is not None,
     "dnd_start": lambda device: device.status.dnd,
     "dnd_end": lambda device: device.status.dnd,
     "off_peak_charging_start": lambda device: device.status.off_peak_charging,
@@ -2446,7 +2389,6 @@ DISCARDED_PROPERTIES: Final = [
     DreameVacuumProperty.FAULTS,
     DreameVacuumProperty.SELF_WASH_BASE_STATUS,
     DreameVacuumProperty.AUTO_SWITCH_SETTINGS,
-    DreameVacuumProperty.CAMERA_LIGHT_BRIGHTNESS,
     DreameVacuumProperty.AI_OBSTACLE_DETECTION,
     DreameVacuumProperty.SHORTCUTS,
     DreameVacuumProperty.MAP_BACKUP_STATUS,
@@ -2530,9 +2472,6 @@ READ_WRITE_PROPERTIES: Final = [
     DreameVacuumProperty.SHORTCUTS,
     DreameVacuumProperty.VOICE_ASSISTANT,
     DreameVacuumProperty.CRUISE_SCHEDULE,
-    DreameVacuumProperty.CAMERA_LIGHT_BRIGHTNESS,
-    DreameVacuumProperty.STREAM_PROPERTY,
-    DreameVacuumProperty.STREAM_SPACE,
     DreameVacuumProperty.VOICE_ASSISTANT_LANGUAGE,
     DreameVacuumProperty.OFF_PEAK_CHARGING,
     DreameVacuumProperty.WETNESS_LEVEL,
@@ -2656,7 +2595,6 @@ UNUSED_PROPERTIES: Final = [
     DreameVacuumProperty.OBSTACLE_VIDEO_STATUS,
     DreameVacuumProperty.OBSTACLE_VIDEO_DATA,
     DreameVacuumProperty.ACCESS_ENABLE_STATUS,
-    DreameVacuumProperty.STREAM_SPACE,
 ]
 
 
@@ -2671,7 +2609,6 @@ BULK_PROPERTIES: Final = [
     DreameVacuumProperty.MATTER_QR_CODE,
     DreameVacuumProperty.OFF_PEAK_CHARGING,
     DreameVacuumProperty.CUSTOM_WAKE_UP_WORD_STATUS,
-    DreameVacuumProperty.STREAM_STATUS,
 ]
 
 
@@ -3034,11 +2971,6 @@ class DeviceCapability(IntEnum):
     UNSUPPORTED_CLEANING_PROGRESS = 151
     INTELLIGENT_RECOGNITION = 152
     WATERBOX_EXTEND = 153
-    STREAM_AGORA = 154
-    STREAM_TX = 155
-    STREAM_ALI = 156
-    VIDEO_DYNAMIC_VENDOR = 157
-    VIDEO_DURING_CLEANING = 159
     PERSON_FOLLOW = 160
     PET_SNAPSHOT = 161
     VIDEO_VOLUME = 162
@@ -3136,11 +3068,6 @@ class DreameVacuumDeviceCapability:
         self.auto_rewashing = False
         self.new_state = False
         self.camera_streaming = False
-        self.stream_agora = False
-        self.stream_tx = False
-        self.stream_ali = False
-        self.video_dynamic_vendor = False
-        self.video_during_cleaning = False
         self.person_follow = False
         self.pet_snapshot = False
         self.video_volume = False

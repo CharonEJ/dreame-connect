@@ -16,7 +16,6 @@ from .types import (
     DreameVacuumState,
     DreameVacuumMopWashLevel,
     DreameVacuumMoppingType,
-    DreameVacuumStreamStatus,
     DreameVacuumMopPressure,
     DreameVacuumMopTemperature,
     DreameVacuumLowLyingAreaFrequency,

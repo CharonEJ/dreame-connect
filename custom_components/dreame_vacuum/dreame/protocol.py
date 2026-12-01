@@ -739,7 +739,6 @@ class DreameVacuumDreameHomeCloudProtocol:
         self._connected_callback = None
         self._logged_in = False
         self._auth_failed = False
-        self._stream_key = None
         self._client_key = None
         self._secondary_key = auth_key
         self._key_expire = None
@@ -1112,11 +1111,6 @@ class DreameVacuumDreameHomeCloudProtocol:
         self._did = info["did"]
         self._model = info[self._strings[30]]
         self._host = info[self._strings[8]]
-        prop = info[self._strings[9]]
-        if prop and prop != "":
-            prop = json.loads(prop)
-            if self._strings[10] in prop:
-                self._stream_key = prop[self._strings[10]]
 
     def connect(self, message_callback=None, connected_callback=None):
         if self._logged_in:

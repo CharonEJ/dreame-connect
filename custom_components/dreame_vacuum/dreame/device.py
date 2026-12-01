@@ -52,7 +52,6 @@ from .types import (
     DreameVacuumMopWashLevel,
     DreameVacuumMopCleanFrequency,
     DreameVacuumMoppingType,
-    DreameVacuumStreamStatus,
     DreameVacuumVoiceAssistantLanguage,
     DreameVacuumMopPressure,
     DreameVacuumMopTemperature,
@@ -139,7 +138,6 @@ from .const import (
     MOP_WASH_LEVEL_TO_NAME,
     MOP_CLEAN_FREQUENCY_TO_NAME,
     MOPPING_TYPE_TO_NAME,
-    STREAM_STATUS_TO_NAME,
     WIDER_CORNER_COVERAGE_TO_NAME,
     MOP_PAD_SWING_TO_NAME,
     MOP_EXTEND_FREQUENCY_TO_NAME,
@@ -436,17 +434,6 @@ class DreameVacuumDevice:
                     DreameVacuumProperty.PLATFORM_NETWORK,
                     DreameVacuumProperty.TAKE_PHOTO,
                     DreameVacuumProperty.STEAM_HUMAN_FOLLOW,
-                    DreameVacuumProperty.STREAM_KEEP_ALIVE,
-                    DreameVacuumProperty.STREAM_UPLOAD,
-                    DreameVacuumProperty.STREAM_AUDIO,
-                    DreameVacuumProperty.STREAM_RECORD,
-                    DreameVacuumProperty.STREAM_CODE,
-                    DreameVacuumProperty.STREAM_SET_CODE,
-                    DreameVacuumProperty.STREAM_VERIFY_CODE,
-                    DreameVacuumProperty.STREAM_RESET_CODE,
-                    DreameVacuumProperty.STREAM_CRUISE_POINT,
-                    DreameVacuumProperty.STREAM_FAULT,
-                    DreameVacuumProperty.STREAM_TASK,
                 ]
             )
         )
@@ -468,7 +455,6 @@ class DreameVacuumDevice:
         )
         self.listen(self._dnd_task_changed, DreameVacuumProperty.DND_TASK)
         self.listen(self._schedule_changed, DreameVacuumProperty.SCHEDULE)
-        self.listen(self._stream_status_changed, DreameVacuumProperty.STREAM_STATUS)
         self.listen(self._shortcuts_changed, DreameVacuumProperty.SHORTCUTS)
         self.listen(
             self._voice_assistant_language_changed,
@@ -1761,26 +1747,6 @@ class DreameVacuumDevice:
 
         self.status.schedule = schedule_list
 
-    def _stream_status_changed(self, previous_stream_status: Any = None) -> None:
-        stream_status = self.get_property(DreameVacuumProperty.STREAM_STATUS)
-        if stream_status and stream_status != "" and stream_status != "null":
-            stream_status = json.loads(stream_status)
-            if stream_status and stream_status.get("result") == 0:
-                self.status.stream_session = stream_status.get("session")
-                operation_type = stream_status.get("operType")
-                operation = stream_status.get("operation")
-                if operation_type:
-                    if operation_type == "end" or operation == "end":
-                        self.status.stream_status = DreameVacuumStreamStatus.IDLE
-                    elif operation_type == "start" or operation == "start":
-                        if operation:
-                            if operation == "monitor" or operation_type == "monitor":
-                                self.status.stream_status = DreameVacuumStreamStatus.VIDEO
-                            elif operation == "intercom" or operation_type == "intercom":
-                                self.status.stream_status = DreameVacuumStreamStatus.AUDIO
-                            elif operation == "recordVideo" or operation_type == "recordVideo":
-                                self.status.stream_status = DreameVacuumStreamStatus.RECORDING
-
     def _shortcuts_changed(self, previous_shortcuts: Any = None) -> None:
         if previous_shortcuts is not None:
             self.reload_shortcuts()
@@ -2933,9 +2899,6 @@ class DreameVacuumDevice:
             elif prop == DreameVacuumProperty.MOP_CLEANING_REMAINDER:
                 if val < 0 or val > 180:
                     val = None
-            elif prop == DreameVacuumProperty.CAMERA_LIGHT_BRIGHTNESS:
-                if val < 40 or val > 100:
-                    val = None
             elif prop == DreameVacuumProperty.WETNESS_LEVEL:
                 if val < 1 or val > 32:
                     val = None
@@ -3753,34 +3716,6 @@ class DreameVacuumDevice:
 
         if self.cloud_connected:
             self._request_cleaning_history()
-
-    def call_stream_audio_action(self, property: DreameVacuumProperty, parameters=None):
-        return self.call_stream_action(DreameVacuumAction.STREAM_AUDIO, property, parameters)
-
-    def call_stream_video_action(self, property: DreameVacuumProperty, parameters=None):
-        return self.call_stream_action(DreameVacuumAction.STREAM_VIDEO, property, parameters)
-
-    def call_stream_property_action(self, property: DreameVacuumProperty, parameters=None):
-        return self.call_stream_action(DreameVacuumAction.STREAM_PROPERTY, property, parameters)
-
-    def call_stream_action(
-        self,
-        action: DreameVacuumAction,
-        property: DreameVacuumProperty,
-        parameters=None,
-    ):
-        params = {"session": self.status.stream_session}
-        if parameters:
-            params.update(parameters)
-        return self.call_action(
-            action,
-            [
-                {
-                    "piid": PIID(property),
-                    "value": str(json.dumps(params, separators=(",", ":"))).replace(" ", ""),
-                }
-            ],
-        )
 
     def call_shortcut_action(self, command: str, parameters=None):
         if parameters is None:
@@ -5201,9 +5136,6 @@ class DreameVacuumDevice:
         if not self.capability.cruising:
             raise NotSupportedException(feature="follow_path")
 
-        if self.status.stream_status != DreameVacuumStreamStatus.IDLE:
-            raise InvalidActionException(key="follow_path_requires_camera")
-
         if self.status.draining or self.status.self_repairing:
             raise UnavailableException(key="unavailable_while_draining")
 
@@ -6167,19 +6099,6 @@ class DreameVacuumDevice:
                 return result
         elif self.capability.self_wash_base and prop == DreameVacuumAutoSwitchProperty.AUTO_DRYING:
             return self.set_property(DreameVacuumProperty.INTELLIGENT_RECOGNITION, int(value))
-
-    def set_camera_light_brightness(self, brightness: int) -> dict[str, Any] | None:
-        if self.capability.auto_switch_settings:
-            if brightness < 40:
-                brightness = 40
-            current_value = self.status.camera_light_brightness
-            self._update_property(DreameVacuumProperty.CAMERA_LIGHT_BRIGHTNESS, str(brightness))
-            result = self.call_stream_property_action(
-                DreameVacuumProperty.CAMERA_LIGHT_BRIGHTNESS, {"value": str(brightness)}
-            )
-            if result is None or result.get("code") != 0:
-                self._update_property(DreameVacuumProperty.CAMERA_LIGHT_BRIGHTNESS, str(current_value))
-            return result
 
     def set_wider_corner_coverage(self, value: int) -> dict[str, Any] | None:
         if self.capability.auto_switch_settings:
@@ -8081,8 +8000,6 @@ class DreameVacuumDeviceStatus:
         self.cleanup_completed: bool = False
         self.cleanup_started: bool = False
 
-        self.stream_status = None
-        self.stream_session = None
 
         self.faults = []
         self.dnd_tasks = None
@@ -8494,11 +8411,6 @@ class DreameVacuumDeviceStatus:
         if self.mopping_type is not None and self.mopping_type in DreameVacuumMoppingType._value2member_map_:
             return MOPPING_TYPE_TO_NAME.get(DreameVacuumMoppingType(self.mopping_type), STATE_UNKNOWN)
         return STATE_UNKNOWN
-
-    @property
-    def stream_status_name(self) -> str:
-        """Return camera stream status as string for translation."""
-        return STREAM_STATUS_TO_NAME.get(self.stream_status, STATE_UNKNOWN)
 
     @property
     def wider_corner_coverage(self) -> DreameVacuumWiderCornerCoverage:
@@ -9141,13 +9053,6 @@ class DreameVacuumDeviceStatus:
         return bool(
             self._capability.mop_pad_unmounting and self._get_property(DreameVacuumProperty.AUTO_MOUNT_MOP) == 1
         )
-
-    @property
-    def camera_light_brightness(self) -> int:
-        if self._capability.camera_streaming:
-            brightness = self._get_property(DreameVacuumProperty.CAMERA_LIGHT_BRIGHTNESS)
-            if brightness and str(brightness).isnumeric():
-                return int(brightness)
 
     @property
     def dnd_remaining(self) -> bool:
@@ -10941,7 +10846,6 @@ class DreameVacuumDeviceStatus:
             (DreameVacuumAIProperty.AI_OBSTACLE_PICTURE, True),
             (DreameVacuumAIProperty.AI_OBSTACLE_IMAGE_UPLOAD, True),
             (DreameVacuumAIProperty.PET_FOCUSED_DETECTION, True),
-            (DreameVacuumAutoSwitchProperty.STREAMING_VOICE_PROMPT, True),
         )
         add(capability.large_particles_boost, (DreameVacuumAIProperty.LARGE_PARTICLES_BOOST, True))
         add(
