@@ -32,7 +32,6 @@ EXCLUDED_KEYS = [
     "WIFI_MAP",
     "MATTER_QR_CODE",
     "CLEANING_PROGRESS_INFO",
-    "STREAM_STATUS",
     "ap",
     "auth_key",
     "did",

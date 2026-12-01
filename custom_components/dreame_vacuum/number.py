@@ -139,17 +139,6 @@ NUMBERS: tuple[DreameVacuumNumberEntityDescription, ...] = (
         ),
     ),
     DreameVacuumNumberEntityDescription(
-        property_key=DreameVacuumProperty.CAMERA_LIGHT_BRIGHTNESS,
-        icon="mdi:brightness-percent",
-        mode=NumberMode.SLIDER,
-        native_min_value=40,
-        native_max_value=100,
-        native_step=1,
-        exists_fn=lambda description, device: device.capability.camera_streaming and device.capability.fill_light,
-        native_unit_of_measurement=UNIT_PERCENT,
-        entity_category=EntityCategory.CONFIG,
-    ),
-    DreameVacuumNumberEntityDescription(
         key=DreameVacuumProperty.WETNESS_LEVEL.name.lower(),
         icon_fn=lambda value, device: (
             "mdi:water-off"

@@ -339,7 +339,6 @@ VACUUM_UNRECORDED_ATTRIBUTES = {
     DreameVacuumAIProperty.LARGE_PARTICLES_BOOST.name.lower(),
     DreameVacuumAutoSwitchProperty.AUTO_RECLEANING.name.lower(),
     DreameVacuumAutoSwitchProperty.AUTO_REWASHING.name.lower(),
-    DreameVacuumAutoSwitchProperty.STREAMING_VOICE_PROMPT.name.lower(),
     DreameVacuumAutoSwitchProperty.MOP_PAD_SWING.name.lower(),
     DreameVacuumAutoSwitchProperty.SIDE_REACH.name.lower(),
     DreameVacuumAutoSwitchProperty.MOP_EXTEND.name.lower(),

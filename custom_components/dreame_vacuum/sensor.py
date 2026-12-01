@@ -33,17 +33,10 @@ from .dreame import (
     ATTR_ROOM_NAME,
     DreameVacuumProperty,
     DreameVacuumRelocationStatus,
-    DreameVacuumStreamStatus,
 )
 from .coordinator import DreameVacuumDataUpdateCoordinator
 from .entity import DreameVacuumEntity, DreameVacuumEntityDescription, remove_entities
 
-STREAM_STATUS_TO_ICON = {
-    DreameVacuumStreamStatus.IDLE: "mdi:webcam",
-    DreameVacuumStreamStatus.VIDEO: "mdi:cctv",
-    DreameVacuumStreamStatus.AUDIO: "mdi:microphone",
-    DreameVacuumStreamStatus.RECORDING: "mdi:record-rec",
-}
 
 RELOCATION_STATUS_TO_ICON = {
     DreameVacuumRelocationStatus.LOCATED: "mdi:map-marker-radius",
@@ -148,12 +141,6 @@ SENSORS: tuple[DreameVacuumSensorEntityDescription, ...] = (
         property_key=DreameVacuumProperty.TASK_TYPE,
         icon="mdi:sitemap",
         exists_fn=lambda description, device: device.capability.task_type,
-    ),
-    DreameVacuumSensorEntityDescription(
-        property_key=DreameVacuumProperty.STREAM_STATUS,
-        icon_fn=lambda value, device: STREAM_STATUS_TO_ICON.get(device.status.stream_status, "mdi:webcam-off"),
-        exists_fn=lambda description, device: device.capability.camera_streaming
-        or DreameVacuumEntityDescription().exists_fn(description, device),
     ),
     DreameVacuumSensorEntityDescription(
         property_key=DreameVacuumProperty.ERROR,

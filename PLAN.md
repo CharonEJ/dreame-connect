@@ -36,7 +36,7 @@ Regel: ein Commit pro Schritt, erledigte Schritte hier abhaken.
     - `switch.py:416/459/552`, `number.py:148`: Kamera-Einstellungen (Fülllicht, Sprachhinweis beim Streamen) als Geräte-Einstellungen.
     - `dreame/protocol.py:742/1119` `_stream_key`: speichert `iotId`, wird nicht weiter genutzt (irreführender Name).
     - `camera.py:779` `handle_async_still_stream`: MJPEG der **gerenderten Karte** (HA-Standard), kein Video.
-- [ ] 10. Stream-Relay, Stream-Entities/-Views und Stream-Services in HA-Schicht entfernen (camera-Entity der Karte bleibt).
+- [x] 10. HA-Schicht: Stream-bezogene Entities entfernen (Entscheidung: „alles Stream-bezogene“): Sensor `stream_status`, Schalter `streaming_voice_prompt` und `camera_light_brightness_auto`, Zahl `camera_light_brightness`, Recorder- und Diagnose-Einträge. Die camera-Entity der Karte bleibt.
 - [ ] 11. Stream-Start, Protokoll- und API-Aufrufe in `dreame/` entfernen, nicht mehr benötigte Abhängigkeiten notieren.
 - [ ] 12. KI-Hindernisfotos: Liste, welcher Code sie abruft und anzeigt. 🛑 Du entscheidest, ich ändere hier nichts.
   - Abruf: `dreame/map.py:1226` `get_obstacle_image` lädt das Foto erst bei Anfrage, entweder vom Gerät über die Dreame-Cloud-Datei-Bridge (`get_device_file`) oder aus dem Cloud-Speicher (`_get_file_url` → `get_file`), und entschlüsselt es mit AES. Aufrufer: `dreame/device.py:5981` `obstacle_image`, `:5988` `obstacle_history_image`.

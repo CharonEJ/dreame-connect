@@ -454,13 +454,6 @@ SWITCHES: tuple[DreameVacuumSwitchEntityDescription, ...] = (
         entity_category=EntityCategory.CONFIG,
     ),
     DreameVacuumSwitchEntityDescription(
-        property_key=DreameVacuumAutoSwitchProperty.STREAMING_VOICE_PROMPT,
-        icon_fn=lambda value, device: "mdi:account-tie-voice-off" if not value else "mdi:account-tie-voice",
-        exists_fn=lambda description, device: device.capability.camera_streaming
-        and DreameVacuumEntityDescription().exists_fn(description, device),
-        entity_category=EntityCategory.CONFIG,
-    ),
-    DreameVacuumSwitchEntityDescription(
         property_key=DreameVacuumProperty.CLEAN_CARPETS_FIRST,
         icon="mdi:order-bool-descending-variant",
         exists_fn=lambda description, device: device.capability.clean_carpets_first,
@@ -544,15 +537,6 @@ SWITCHES: tuple[DreameVacuumSwitchEntityDescription, ...] = (
         entity_category=EntityCategory.DIAGNOSTIC,
         exists_fn=lambda description, device: device.capability.auto_lds_lifting
         and DreameVacuumEntityDescription().exists_fn(description, device),
-    ),
-    DreameVacuumSwitchEntityDescription(
-        key="camera_light_brightness_auto",
-        icon_fn=lambda value, device: "mdi:brightness-percent" if not value else "mdi:brightness-auto",
-        value_fn=lambda value, entity: bool(entity.device.status.camera_light_brightness == 101),
-        exists_fn=lambda description, device: device.capability.camera_streaming
-        and device.capability.fill_light,  # and DreameVacuumEntityDescription().exists_fn(description, device),
-        format_fn=lambda value, device: 101 if value else 40,
-        entity_category=EntityCategory.CONFIG,
     ),
 )
 
